@@ -26,6 +26,9 @@ jobs:
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
+        with:
+          # The repository does not have a Pages site yet, so let this action create it.
+          enablement: true
 
       - name: Upload the website
         uses: actions/upload-pages-artifact@v3
