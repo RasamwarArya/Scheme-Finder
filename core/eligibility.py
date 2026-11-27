@@ -208,7 +208,9 @@ def _check_scheme_for(profile: Profile, scheme: dict) -> tuple[str | None, str, 
     if not want or not profile.family_type or not profile.family_type_stated:
         return None, "", ""
     if profile.family_type.lower() == want.lower():
-        return None, f"Scheme applies to a {want.lower()}", ""
+        return (None,
+                f"Scheme applies to a {want.lower()}",
+                f"ఈ పథకం {want.lower()} వర్గానికి వర్తిస్తుంది")
     return (INELIGIBLE,
             f"This scheme is for a {want.lower()} — you answered {profile.family_type}",
             f"ఈ పథకం {want} కుటుంబాల కోసం — మీరు {profile.family_type} అని చెప్పారు")

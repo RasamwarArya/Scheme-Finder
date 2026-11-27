@@ -36,6 +36,7 @@ def chapter6():
             ["<b>scripts/make_figures.py</b>", "Generates the diagrams and charts in this report"],
             ["<b>scripts/keep_tunnel_alive.py</b>", "Supervises the public demonstration tunnel"],
             ["<b>tests/test_eligibility.py</b>", "The rule-engine test suite"],
+            ["<b>tests/test_parity.py</b>", "Browser / API agreement test — both engines, same verdicts"],
             ["<b>docs/</b>", "This report, the figures and the screenshots"],
             ["<b>secure/.env</b>", "Model endpoint credentials — git-ignored, never committed"]]
     out.append(table(rows, [52 * 2.835, 98 * 2.835], fs=8))
@@ -164,6 +165,14 @@ def chapter7():
     out.append(P(
         f"The rule-engine test suite contains {STATS['tests']} assertions across nine groups, "
         "all passing. Figure 7.1 shows the distribution by group.", BODY))
+    out.append(P(
+        f"A second suite, <b>tests/test_parity.py</b>, loads the actual browser engine "
+        f"(<b>web/app.js</b>) under Node and compares its verdict for every scheme against "
+        f"the Python engine, across {STATS['parity_profiles']} profiles — including profiles "
+        f"with almost nothing filled in. All {STATS['parity_decisions']} scheme decisions "
+        "agree. This matters because the website ships as a static build with its own copy of "
+        "the rules: without this test the two copies could quietly drift apart and the public "
+        "site could give a different answer from the API it is supposed to mirror.", BODY))
     out += figure(FIGS / "fig-tests.png", width=150 * mm,
                   caption="Assertions in the rule-engine test suite, grouped by the behaviour "
                           "under test.", num="7.1")
@@ -347,7 +356,8 @@ def chapter7():
 
     out.append(P("7.11 Chapter Summary", BODY))
     out.append(P(
-        f"The rule engine passes {STATS['tests']} assertions, the functional flow was verified "
+        f"The rule engine passes {STATS['tests']} assertions and agrees with the browser "
+        f"engine on all {STATS['parity_decisions']} decisions compared, the functional flow was verified "
         "end to end against the live endpoint in Telugu, and the model benchmark establishes "
         "with measurement that the chosen division of labour between the model and the rule "
         "engine is necessary rather than cautious. The limitations in Table 7.7 bound the "

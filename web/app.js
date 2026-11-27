@@ -29,6 +29,11 @@ const T = {
     steps: 'How to apply', official: 'Official page', explain: 'Explain simply',
     speak: 'Listen', noResults: 'We could not check any scheme yet. Please add a few more details.',
     err: 'Something went wrong. Please try again.',
+    needTitle: 'One more detail and we can check',
+    needOne: 'Tell us',
+    needMore: 'Tell us',
+    needHint: 'Tap a field to fill it in — the answers update the list straight away.',
+    needDone: 'We have everything we need for these schemes.',
     age: 'Age', gender: 'Gender', state: 'State', caste: 'Caste',
     occupation: 'Work', land: 'Land (acres)', income: 'Annual income (Rs)',
     family: 'Family type', disability: 'Disability', unknown: 'Not given',
@@ -40,6 +45,11 @@ const T = {
     steps: 'ఎలా దరఖాస్తు చేయాలి', official: 'అధికారిక పేజీ', explain: 'సులభంగా వివరించండి',
     speak: 'వినండి', noResults: 'ఇంకా ఏ పథకాన్నీ తనిఖీ చేయలేకపోయాము. కొన్ని వివరాలు జోడించండి.',
     err: 'ఏదో తప్పు జరిగింది. దయచేసి మళ్లీ ప్రయత్నించండి.',
+    needTitle: 'ఇంకా ఒక వివరం చాలు',
+    needOne: 'చెప్పండి',
+    needMore: 'చెప్పండి',
+    needHint: 'ఒక వివరాన్ని నొక్కి నమోదు చేయండి — జవాబు వచ్చే వెంటనే జాబితా మారుతుంది.',
+    needDone: 'ఈ పథకాల కోసం మనకు కావలసిన సమాచారం అందేంది.',
     age: 'వయస్సు', gender: 'లింగం', state: 'రాష్ట్రం', caste: 'కులం',
     occupation: 'వ్యాపారం', land: 'భూమి (ఎకరాలు)', income: 'సంవత్సర ఆదాయం (రూ.)',
     family: 'కుటుంబ రకం', disability: 'వికలాంగత', unknown: 'ఇవ్వలేదు',
@@ -237,6 +247,10 @@ function checkGenderText(p, scheme) {
   return null;
 }
 
+/* Mirror of core/eligibility.py evaluate().
+   Four checks run in a fixed order - state, age, scheme_for, gender_text -
+   and EVERY failing rule is reported, not just the first one, so the browser
+   and the API always give the same reason for the same decision. */
 function evaluate(profile, scheme) {
   const p = {
     age: profile.age ?? null,
@@ -244,97 +258,127 @@ function evaluate(profile, scheme) {
     state: normState(profile.state),
     caste: normCaste(profile.caste),
     family_type: profile.family_type || null,
+    family_type_stated: profile.family_type_stated === true,
     disability: profile.disability ?? null,
     widowed: profile.widowed ?? null,
   };
   const rules = scheme.rules || {};
-  const reasons = [];
-  const reasonsTe = [];
-  let status = 'unknown';
+  const checks = [];
+  const pass = () => ({ status: null, reasons: [], reasonsTe: [] });
 
-  // state
-  const states = rules.beneficiary_states || [];
-  if (states.length && !states.some((s) => s.toLowerCase() === 'all')) {
-    if (p.state && !states.some((s) => s.toLowerCase() === p.state.toLowerCase())) {
-      return {
-        scheme, status: 'ineligible', score: 0,
+  // ---- 1. state ----
+  {
+    const states = rules.beneficiary_states || [];
+    if (states.length && !states.some((s) => s.toLowerCase() === 'all') &&
+        p.state && !states.some((s) => s.toLowerCase() === p.state.toLowerCase())) {
+      checks.push({
+        status: 'ineligible',
         reasons: ['Only for ' + states.join(', ') + ' — you are in ' + p.state],
         reasonsTe: [states.join(', ') + ' కోసం మాత్రమే — మీరు ' + p.state + 'లో ఉన్నారు'],
-      };
+      });
+    } else {
+      checks.push(pass());
     }
   }
 
-  // age
-  const bounds = rules.age_bounds || {};
-  let ageNote = '';
-  let ageNoteTe = '';
-  if (bounds && Object.keys(bounds).length && p.age != null) {
-    const applicable = bandKeys(p).filter((k) => bounds[k]).map((k) => [k, bounds[k]]);
+  // ---- 2. age ----
+  {
+    const bounds = rules.age_bounds || {};
+    let status = null;
+    let reasons = [];
+    let reasonsTe = [];
+    if (bounds && Object.keys(bounds).length && p.age != null) {
+      const applicable = bandKeys(p).filter((k) => bounds[k]).map((k) => [k, bounds[k]]);
 
-    /* A scheme with no "general" band is restricted to specific groups in the source
-       index (PM Ujjwala 2.0 lists only "female"; Dalit Bandhu lists only "sc").
-       If the person belongs to none of those groups, they are out. */
-    if (!applicable.length && !('general' in bounds)) {
-      const groups = Object.keys(bounds).sort();
-      const friendly = groups.slice(0, 4).join(', ') + (groups.length > 4 ? '…' : '');
-      return {
-        scheme, status: 'ineligible', score: 0,
-        reasons: ['This scheme is restricted to ' + friendly + ' — your details do not match'],
-        reasonsTe: ['ఈ పథకం ' + friendly + ' వారికే — మీ వివరాలు సరిపోలలేదు'],
-      };
-    }
-
-    if (applicable.length) {
-      let fail = null;
-      for (const [key, b] of applicable) {
-        if (b.gte != null && p.age < b.gte) { fail = { key, bound: b.gte, dir: 'min' }; break; }
-        if (b.lte != null && p.age > b.lte) { fail = { key, bound: b.lte, dir: 'max' }; break; }
+      /* A scheme with no "general" band is restricted to specific groups in the
+         source index (PM Ujjwala 2.0 lists only "female"; Dalit Bandhu lists only
+         "sc"). If the person belongs to none of those groups, they are out. */
+      if (!applicable.length && !('general' in bounds)) {
+        const groups = Object.keys(bounds).sort();
+        const friendly = groups.slice(0, 4).join(', ') + (groups.length > 4 ? '…' : '');
+        status = 'ineligible';
+        reasons = ['This scheme is restricted to ' + friendly + ' — your details do not match'];
+        reasonsTe = ['ఈ పథకం ' + friendly + ' వారికే — మీ వివరాలు సరిపోలలేదు'];
+      } else if (applicable.length) {
+        let fail = null;
+        for (const [key, b] of applicable) {
+          if (b.gte != null && p.age < b.gte) { fail = { key, bound: b.gte, dir: 'min' }; break; }
+          if (b.lte != null && p.age > b.lte) { fail = { key, bound: b.lte, dir: 'max' }; break; }
+        }
+        if (fail) {
+          status = 'ineligible';
+          reasons = [fail.dir === 'min'
+            ? 'Age ' + p.age + ' is below the minimum ' + fail.bound +
+              ' for this category (' + fail.key + ')'
+            : 'Age ' + p.age + ' is above the maximum ' + fail.bound +
+              ' for this category (' + fail.key + ')'];
+          reasonsTe = [fail.dir === 'min'
+            ? 'మీ వయస్సు ' + p.age + ', ఈ వర్గానికి కనీసం వయస్సు ' + fail.bound + ' ఉండాలి'
+            : 'మీ వయస్సు ' + p.age + ', ఈ వర్గానికి గరిష్ట వయస్సు ' + fail.bound + ' మాత్రమే'];
+        } else {
+          const lo = Math.min(...applicable.map(([, b]) => b.gte ?? 0));
+          const hi = Math.max(...applicable.map(([, b]) => b.lte ?? 999));
+          reasons = ['Age ' + p.age + ' is within ' + lo + '-' + hi];
+          reasonsTe = ['మీ వయస్సు ' + p.age + ' సరైన పరిధిలో ఉంది'];
+        }
       }
-      if (fail) {
-        const msg = fail.dir === 'min'
-          ? 'Age ' + p.age + ' is below the minimum ' + fail.bound + ' for this category (' + fail.key + ')'
-          : 'Age ' + p.age + ' is above the maximum ' + fail.bound + ' for this category (' + fail.key + ')';
-        const te = fail.dir === 'min'
-          ? 'మీ వయస్సు ' + p.age + ', ఈ వర్గానికి కనీసం వయస్సు ' + fail.bound + ' ఉండాలి'
-          : 'మీ వయస్సు ' + p.age + ', ఈ వర్గానికి గరిష్ట వయస్సు ' + fail.bound + ' మాత్రమే';
-        return { scheme, status: 'ineligible', score: 0, reasons: [msg], reasonsTe: [te] };
-      }
-      const lo = Math.min(...applicable.map(([, b]) => b.gte ?? 0));
-      const hi = Math.max(...applicable.map(([, b]) => b.lte ?? 999));
-      ageNote = 'Age ' + p.age + ' is within ' + lo + '-' + hi;
-      ageNoteTe = 'మీ వయస్సు ' + p.age + ' సరైన పరిధిలో ఉంది';
     }
+    checks.push({ status, reasons, reasonsTe });
   }
 
-  // scheme_for
-  if (rules.scheme_for && p.family_type &&
-      rules.scheme_for.toLowerCase() !== p.family_type.toLowerCase()) {
-    return {
-      scheme, status: 'ineligible', score: 0,
-      reasons: ['This scheme is for a ' + rules.scheme_for.toLowerCase() +
-                ' — you answered ' + p.family_type],
-      reasonsTe: ['ఈ పథకం ' + rules.scheme_for + ' కుటుంబాల కోసం — మీరు ' + p.family_type + ' అని చెప్పారు'],
-    };
+  // ---- 3. scheme_for ----
+  // Only reject on family type when the person actually STATED it. An inferred or
+  // default "Individual" must never be used to rule a family scheme out.
+  {
+    const want = rules.scheme_for;
+    let status = null;
+    let reasons = [];
+    let reasonsTe = [];
+    if (want && p.family_type && p.family_type_stated) {
+      if (p.family_type.toLowerCase() === want.toLowerCase()) {
+        reasons = ['Scheme applies to a ' + want.toLowerCase()];
+        reasonsTe = ['ఈ పథకం ' + want.toLowerCase() + ' వర్గానికి వర్తిస్తుంది'];
+      } else {
+        status = 'ineligible';
+        reasons = ['This scheme is for a ' + want.toLowerCase() +
+                   ' — you answered ' + p.family_type];
+        reasonsTe = ['ఈ పథకం ' + want + ' కుటుంబాల కోసం — మీరు ' +
+                     p.family_type + ' అని చెప్పారు'];
+      }
+    }
+    checks.push({ status, reasons, reasonsTe });
   }
 
-  // explicit gender requirement in the official eligibility text
-  const genderVerdict = checkGenderText(p, scheme);
-  if (genderVerdict) return Object.assign({ scheme }, genderVerdict);
-
-  if (ageNote) { reasons.push(ageNote); reasonsTe.push(ageNoteTe); }
-
-  /* Mirror of core/eligibility.py: a scheme is only a MATCH when at least one check
-     actually evaluated something. With nothing to check on, the honest answer is
-     UNKNOWN — never a blanket "eligible". */
-  if (reasons.length) {
-    status = 'match';
-  } else {
-    status = 'unknown';
-    reasons = ['Not enough information yet — answer a question to check this scheme'];
-    reasonsTe = ['ఇంకా సమాచారం కావాలి — మీ సమాచారం ఇచ్చండి'];
-    return { scheme, status, score: 0, reasons, reasonsTe };
+  // ---- 4. explicit gender requirement in the official eligibility text ----
+  {
+    const gv = checkGenderText(p, scheme);
+    checks.push(gv
+      ? { status: gv.status, reasons: gv.reasons, reasonsTe: gv.reasonsTe }
+      : pass());
   }
-  return { scheme, status, score: reasons.length, reasons, reasonsTe };
+
+  // ---- combine ----
+  const hard = checks.filter((c) => c.status === 'ineligible');
+  if (hard.length) {
+    const reasons = [];
+    const reasonsTe = [];
+    for (const c of hard) { reasons.push(...c.reasons); reasonsTe.push(...c.reasonsTe); }
+    return { scheme, status: 'ineligible', score: 0, reasons, reasonsTe };
+  }
+
+  const soft = checks.filter((c) => c.reasons.length);
+  const reasons = [];
+  const reasonsTe = [];
+  for (const c of soft) { reasons.push(...c.reasons); reasonsTe.push(...c.reasonsTe); }
+  if (soft.length) {
+    return { scheme, status: 'match', score: reasons.length, reasons, reasonsTe };
+  }
+
+  // Nothing could be checked, so the honest answer is UNKNOWN - never a
+  // blanket "eligible" and never a false "you do not qualify".
+  reasons.push('Not enough information yet — answer a question to check this scheme');
+  reasonsTe.push('ఇంకా సమాచారం కావాలి — మీ సమాచారం ఇచ్చండి');
+  return { scheme, status: 'unknown', score: 0, reasons, reasonsTe };
 }
 
 function matchAll(profile) {
@@ -363,8 +407,8 @@ function renderSamples() {
 const PROFILE_FIELDS = [
   ['age', 'age', 'number'], ['gender', 'gender', 'select'], ['state', 'state', 'select'],
   ['caste', 'caste', 'select'], ['occupation', 'occupation', 'text'],
-  ['land_acres', 'land_acres', 'number'], ['annual_income', 'annual_income', 'number'],
-  ['family_type', 'family_type', 'select'],
+  ['land_acres', 'land', 'number'], ['annual_income', 'income', 'number'],
+  ['family_type', 'family', 'select'],
 ];
 
 function profileValue(p, key) {
@@ -373,14 +417,33 @@ function profileValue(p, key) {
   return v;
 }
 
+/* The details that actually gate a decision. Land, income and occupation refine
+   a scheme but never decide it, so they are not asked for here. */
+const GATING_FIELDS = [
+  ['age', 'age'], ['gender', 'gender'], ['state', 'state'], ['family_type', 'family'],
+];
+
+function missingDetails(profile) {
+  const p = profile || {};
+  const missing = [];
+  GATING_FIELDS.forEach(([key, labelKey]) => {
+    let have = p[key];
+    if (key === 'family') have = p.family_type_stated && p.family_type ? p.family_type : null;
+    if (have == null || have === '') missing.push({ key, labelKey });
+  });
+  return missing;
+}
+
 function renderProfile() {
   const p = STATE.profile || {};
   const grid = $('#profileGrid');
   grid.innerHTML = '';
+  const missingKeys = missingDetails(p).map((m) => m.key);
   PROFILE_FIELDS.forEach(([key, labelKey, type]) => {
     const val = profileValue(p, key);
     const dl = document.createElement('dl');
-    dl.className = 'profile-item' + (val == null ? ' empty' : '');
+    dl.className = 'profile-item' + (val == null ? ' empty' : '') +
+      (missingKeys.includes(key) ? ' needs-input' : '');
     const dt = document.createElement('dt');
     dt.textContent = t(labelKey);
     const dd = document.createElement('dd');
@@ -539,10 +602,57 @@ function renderResults() {
   const cards = $('#resultCards');
   cards.innerHTML = '';
   if (!matches.length) {
-    const p = document.createElement('p');
-    p.className = 'notice';
-    p.textContent = t('noResults');
-    cards.appendChild(p);
+    /* Do not just say "add more details" - say WHICH, and make each one a
+       one-tap jump to the field that needs filling. */
+    const missing = missingDetails(STATE.profile);
+    const box = document.createElement('div');
+    box.className = 'need-box';
+    if (missing.length) {
+      const h = document.createElement('p');
+      h.className = 'need-title';
+      h.textContent = t('needTitle');
+      box.appendChild(h);
+
+      const row = document.createElement('div');
+      row.className = 'need-row';
+      missing.forEach((m) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'need-chip';
+        b.textContent = t(m.labelKey) + ' — ' + t('needOne');
+        b.addEventListener('click', () => {
+          const edit = $('#profileEdit');
+          /* the edit panel is a collapsed <details> - open it first, otherwise
+             focus() on a hidden control does nothing */
+          const panel = edit.closest('details');
+          if (panel) panel.open = true;
+          const labels = edit.querySelectorAll('label');
+          for (let i = 0; i < labels.length; i++) {
+            if (labels[i].childNodes[0].textContent.trim() === t(m.labelKey)) {
+              const field = labels[i].querySelector('input, select');
+              if (field) {
+                field.focus();
+                field.scrollIntoView({ block: 'center', behavior: 'smooth' });
+              }
+              break;
+            }
+          }
+        });
+        row.appendChild(b);
+      });
+      box.appendChild(row);
+
+      const hint = document.createElement('p');
+      hint.className = 'need-hint';
+      hint.textContent = t('needHint');
+      box.appendChild(hint);
+    } else {
+      const p = document.createElement('p');
+      p.className = 'notice';
+      p.textContent = t('noResults');
+      box.appendChild(p);
+    }
+    cards.appendChild(box);
   }
   matches.forEach((d) => cards.appendChild(schemeCard(d, 'match')));
 

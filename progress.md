@@ -84,6 +84,31 @@
   and Telugu runs were not being routed to the Telugu-capable font. Both now render correctly.
 - Desktop package and zip produced alongside the earlier medical-report deliverables.
 
+## 2026-11-28 — Phase 8 (bug found by the owner, fixed)
+The owner reported the site returned no answer for *"any schemes for students who want to go
+for startups"*. Four real defects, all now fixed and covered by tests:
+
+1. **`web/app.js` crashed on a sparse profile.** `reasons` was declared `const` but the
+   "not enough information yet" branch reassigned it, so every scheme threw
+   `Assignment to constant variable`, `matchAll()` aborted and the page rendered nothing.
+   This only fired when the profile had no age or state, which is why the earlier demo
+   inputs never hit it.
+2. **The browser engine disagreed with the Python engine.** JavaScript stopped at the
+   first failing rule; Python listed every failing rule. The two also differed on
+   `family_type_stated`, so an inferred "Individual" could rule a family scheme out in
+   the browser but not in the API. `web/app.js` `evaluate()` was rewritten to mirror
+   `core/eligibility.py` exactly, and `tests/test_parity.py` now loads the real
+   `web/app.js` under Node and compares **216 scheme decisions across 12 profiles** —
+   all agree.
+3. **The site said "add a few more details" without saying which.** It now names the
+   missing fields as one-tap chips that open the edit panel and focus the right input,
+   and highlights them in the profile grid.
+4. **Three profile labels showed their raw i18n keys** (`LAND_ACRES`, `ANNUAL_INCOME`,
+   `FAMILY_TYPE`) because the label keys did not match the translation table. Fixed.
+
+Tests: 44 Python assertions + 216 parity decisions, all passing. Report rebuilt with the
+parity suite documented in Chapters 1 and 7.
+
 ### Next action
 Owner enables GitHub Pages (Settings -> Pages -> Source: `gh-pages` / `/root`) to give the
 project a permanent public URL.

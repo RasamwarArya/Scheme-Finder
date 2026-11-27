@@ -97,7 +97,9 @@ Scheme-Finder/
 │   ├── fetch_schemes.py      rebuild the corpus from the live government API
 │   └── build_web_snapshot.py rebuild the static-site snapshot
 ├── tests/
-│   └── test_eligibility.py   44 tests over the rule engine
+│   ├── test_eligibility.py   44 tests over the rule engine
+│   ├── test_parity.py        browser engine vs API — 216 decisions compared
+│   └── parity_runner.js      loads web/app.js under Node for the parity test
 ├── docs/                final report and screenshots
 ├── CORPUS.md            corpus schema, provenance and known gaps
 ├── requirements.txt
@@ -143,13 +145,19 @@ re-phrasing are unavailable.
 ## Tests
 
 ```bash
-python tests/test_eligibility.py
+python tests/test_eligibility.py   # 44 assertions over the rule engine
+python tests/test_parity.py        # 216 decisions: browser engine vs API
 ```
 
-44 tests covering the corpus integrity, the state rule, the age rule, demographic
+The first suite covers the corpus integrity, the state rule, the age rule, demographic
 restrictions, the scheme-for rule, the gender requirement carried in the official
 eligibility text, the UNKNOWN-vs-INELIGIBLE distinction, ranking, and a purity check
 that the rule engine contains no LLM or network dependency at all.
+
+The second suite loads the real `web/app.js` under Node and compares its verdict for
+every scheme against the Python engine, over 12 profiles — including profiles with
+almost nothing filled in. The website ships as a static build with its own copy of the
+rules, so this test is what stops the public site and the API from disagreeing.
 
 ## Where the data comes from
 

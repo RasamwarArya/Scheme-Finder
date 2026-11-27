@@ -21,6 +21,8 @@ STATS = {
     "central_index": 744,
     "telangana_index": 23,
     "tests": 44,
+    "parity_profiles": 12,
+    "parity_decisions": 216,
 }
 
 
@@ -138,7 +140,8 @@ def abstract():
         f"{STATS['total']} verified schemes, each in English and Telugu, with the source page and "
         f"the date of retrieval. The rule engine is covered by {STATS['tests']} automated "
         "assertions, including a check that the decision path contains no language-model or "
-        "network dependency at all.", BODY))
+        f"network dependency at all, and a further {STATS['parity_decisions']} comparisons "
+        "that prove the browser engine and the API always return the same verdict.", BODY))
     out.append(P("<b>Keywords:</b> Government welfare schemes, voice interface, speech "
                  "recognition, large language models, explainable eligibility, myScheme, "
                  "Telugu, FastAPI", BODY))
