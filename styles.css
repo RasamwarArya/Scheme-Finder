@@ -194,6 +194,28 @@ body.te textarea { font-family: "Noto Sans Telugu", sans-serif; }
 .profile-item dt { font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 700; }
 .profile-item dd { margin: 4px 0 0; font-size: 16px; font-weight: 600; }
 .profile-item.empty dd { color: var(--muted); font-weight: 400; font-style: italic; font-size: 14px; }
+.profile-item.needs-input {
+  border-color: var(--accent); background: var(--accent-soft, #fff8e6);
+  box-shadow: 0 0 0 2px rgba(240,162,2,.18);
+}
+.profile-item.needs-input dt::after { content: " •"; color: var(--accent); }
+
+/* "one more detail and we can check" prompt */
+.need-box {
+  background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+  border-radius: var(--radius); padding: 18px 20px; margin-bottom: 16px;
+}
+.need-title { margin: 0 0 12px; font-size: 17px; font-weight: 700; color: var(--green-800); }
+.need-row { display: flex; flex-wrap: wrap; gap: 9px; }
+.need-chip {
+  font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+  background: var(--green-050); color: var(--green-800);
+  border: 1px solid var(--green-200, #bfe0cb); border-radius: 999px;
+  padding: 9px 15px; min-height: 40px;
+}
+.need-chip:hover { background: var(--green-100, #e6f4ec); }
+.need-chip:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.need-hint { margin: 12px 0 0; font-size: 13.5px; color: var(--muted); }
 .edit-toggle { margin-top: 16px; }
 .edit-toggle summary, .more-block summary {
   cursor: pointer; font-weight: 600; font-size: 14px; color: var(--green-800);
