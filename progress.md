@@ -40,7 +40,51 @@
   the 2023 Telangana government change; `Haritha Haram` now carries the farm-input role).
 - Wrote `CORPUS.md` — schema, provenance, API quirks, known source gaps.
 
+## 2026-11-27 — Phase 2 (rule engine) built
+- `core/eligibility.py`: four checks (state, age, scheme-for, demographic restriction) and a
+  three-valued verdict — MATCH / UNKNOWN / INELIGIBLE — each with an English and a Telugu reason.
+- Two rules derived from the source rather than invented: a scheme with **no general age band**
+  is restricted to the groups it names (PM Ujjwala 2.0 lists only `female`, Dalit Bandhu only
+  `sc`); and an explicit gender requirement in the official eligibility **text**
+  ("should be a woman", "(Women only)", "unmarried girl") is applied and quoted.
+- `tests/test_eligibility.py`: **44 assertions, all passing**, including a structural check that
+  the decision path contains no model, network or HTTP reference.
+
+## 2026-11-27 — Phases 3-5 (voice, explanation, website) built
+- `core/llm.py`: NVIDIA NIM client. Fast model `nemotron-3.5-bolt-e4b` for profile extraction
+  (measured 1.0 s), quality model `minimax-m3.1-flash` for re-wording.
+- `core/speech.py`: faster-whisper STT (local, offline) + gTTS TTS. Both verified working.
+- `api/main.py`: FastAPI — 8 endpoints, serves the website. `/api/health` green.
+- `web/`: public static website — one big microphone button, four worked examples, editable
+  profile, result cards with the reason for each decision, Telugu/English toggle, 390 px layout.
+  `web/app.js` mirrors the rule engine so the static build works with no backend.
+- `ui/app.py`: Streamlit demo interface.
+- Bugs found by testing and fixed: the JS engine returned "eligible" for everything when age
+  was unknown (Python correctly returns unknown); the model inferred `family_type: Individual`
+  and wrongly excluded family schemes; the website did not use the live API when served by it;
+  the local age parser missed "I am 45".
+
+## 2026-11-27 — deployment
+- Pushed to `github.com/RasamwarArya/Scheme-Finder` (public). `gh-pages` branch carries the site.
+- **GitHub Pages could not be enabled**: it needs repository admin, and the collaborator grant
+  gives push only. The Actions workflow also fails with "Resource not accessible by integration"
+  because the Pages site does not exist. One manual click in the repository settings is required.
+- **Live public URL in the meantime:** a Cloudflare quick tunnel, supervised by
+  `scripts/keep_tunnel_alive.py`, which writes the current address to `LIVE_URL.txt`. Verified
+  reachable from an external network.
+
+## 2026-11-27 — Phase 7 (packaging and report)
+- Figures generated: architecture, methodology flow, model benchmark, corpus composition,
+  test distribution.
+- Screenshots captured: home, results, Telugu, mobile.
+- **Final report built**: `docs/Scheme_Finder_Final_Report.pdf`, 44 pages, 1.5 MB, mirroring the
+  X-LearnNet KLH report structure (certificate, abstract, acknowledgement, TOC, lists of tables
+  and figures, 8 chapters, references, 3 appendices).
+- Fixed during report QA: the rupee sign rendered as a black box (base-14 fonts lack U+20B9)
+  and Telugu runs were not being routed to the Telugu-capable font. Both now render correctly.
+- Desktop package and zip produced alongside the earlier medical-report deliverables.
+
 ### Next action
-Phase 2: the eligibility rule engine, built on the corpus's `rules.age_bounds` +
-`rules.beneficiary_states`, with unit tests. No LLM in the matching path.
+Owner enables GitHub Pages (Settings -> Pages -> Source: `gh-pages` / `/root`) to give the
+project a permanent public URL.
 

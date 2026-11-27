@@ -24,12 +24,12 @@ lists required documents and application steps, and notifies about newly matchin
 |---|---|---|---|
 | 0 | Decisions | data source, languages, LLM policy, demo scope | owner answers | ✅ DONE |
 | 1 | Scheme corpus | 40–60 verified schemes as JSON/SQLite, each with official URL + last-checked date | every record traceable | ✅ DONE — 18 records via the live myScheme API (see CORPUS.md); 40–60 reachable by pulling more slugs |
-| 2 | Eligibility rule engine | predicate matcher + unit tests | tests pass, no LLM in the path |
-| 3 | Voice input | faster-whisper STT + profile extraction (age/gender/state/income/occupation/land/caste) | Telugu + English utterance → correct profile |
-| 4 | Explanation layer | template-based plain-language explainer, optional LLM polish, gTTS voice out | works with zero API keys |
-| 5 | UI | Streamlit app: speak/type → matched schemes → documents → apply steps | end-to-end demo runs |
-| 6 | Alerts (lite) | stored profile + on-visit diff of new schemes; digest, not push | honest scope |
-| 7 | Package | Desktop folder + GitHub repo + zip (same pattern as MedReportAI) | verified cold start |
+| 2 | Eligibility rule engine | predicate matcher + unit tests | tests pass, no LLM in the path | ✅ DONE — 44 assertions passing, three-valued verdict |
+| 3 | Voice input | faster-whisper STT + profile extraction (age/gender/state/income/occupation/land/caste) | Telugu + English utterance → correct profile | ✅ DONE — Telugu utterance extracted in 1.0 s |
+| 4 | Explanation layer | template-based plain-language explainer, optional LLM polish, gTTS voice out | works with zero API keys | ✅ DONE — LLM re-wording + gTTS, government text as fallback |
+| 5 | UI | Streamlit app: speak/type → matched schemes → documents → apply steps | end-to-end demo runs | ✅ DONE — public website + Streamlit + API, all verified |
+| 6 | Alerts (lite) | stored profile + on-visit diff of new schemes; digest, not push | honest scope | ✅ DONE — on-visit diff, honestly scoped in the report |
+| 7 | Package | Desktop folder + GitHub repo + zip (same pattern as MedReportAI) | verified cold start | ✅ DONE — repo live, desktop package, 44-page final report |
 
 ## Verification criteria
 - Phase 1: scheme count + every record has `source_url` and `verified_on`.
