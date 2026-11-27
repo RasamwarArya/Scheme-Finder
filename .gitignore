@@ -1,0 +1,38 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.so
+build/
+dist/
+*.egg-info/
+
+# --- Virtual environments ---
+venv/
+.venv/
+env/
+
+# --- Secrets: NEVER commit the NVIDIA NIM key ---
+secure/
+.env
+.env.*
+*.env
+*.pem
+*.key
+secrets.json
+
+# --- Local data / caches ---
+data/*.db
+data/*.db.bak
+data/*.sqlite
+.pytest_cache/
+.coverage
+htmlcov/
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.log

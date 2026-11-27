@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Voice-first assistant that helps rural and low-literacy users find Indian government welfare schemes they qualify for.">
+<meta name="theme-color" content="#0f5132">
+<title>Scheme Finder — Government schemes in your language</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🇮🇳</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">◈</span>
+      <span class="brand-text">
+        <strong>Scheme Finder</strong>
+        <small data-i18n-en="Find welfare schemes you qualify for"
+               data-i18n-te="మీకు అర్హమైన పథకాలను కనుగొనండి">Find welfare schemes you qualify for</small>
+      </span>
+    </div>
+
+    <div class="header-actions">
+      <div class="lang-toggle" role="group" aria-label="Language / భాష">
+        <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" class="lang-btn" data-lang="te" aria-pressed="false">తెలుగు</button>
+      </div>
+      <a class="ghost-btn" href="#about">About</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ───────────────────────── HERO ───────────────────────── -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n-en="Built for rural and low-literacy users"
+           data-i18n-te="గ్రామీణ, తక్కువ అక్షరాల వ్యక్తుల కోసం">Built for rural and low-literacy users</p>
+        <h1 data-i18n-en="Tell us about yourself. We will tell you which schemes you can get."
+           data-i18n-te="మీ గురించి చెప్పండి. మీకు ఏ పథకాలు దొరకుతాయో చెబుతాం.">
+          Tell us about yourself. We will tell you which schemes you can get.
+        </h1>
+        <p class="lede" data-i18n-en="Speak or type in Telugu or English. Every answer comes straight from the Government of India and state scheme portals — nothing is invented."
+           data-i18n-te="తెలుగులో లేదా ఇంగ్లీషులో మాట్లాడండి లేదా టైప్ చేయండి. ప్రతి సమాధానం ప్రభుత్వం మరియు రాష్ట్ర పథకాల వెబ్‌సైట్ నుండే నేరుగా వస్తుంది.">
+          Speak or type in Telugu or English. Every answer comes straight from the Government of India and state scheme portals — nothing is invented.
+        </p>
+
+        <div class="trust-row">
+          <span class="pill"><span class="dot"></span><span data-i18n-en="Government data, verified"
+                data-i18n-te="ప్రభుత్వ డేటా, ధృవీకరించబడింది">Government data, verified</span></span>
+          <span class="pill"><span class="dot"></span><span data-i18n-en="Works offline for matching"
+                data-i18n-te="సరిపోలిక కోసం ఆఫ్‌లైన్ పనిచేస్తుంది">Works offline for matching</span></span>
+          <span class="pill"><span class="dot"></span><span data-i18n-en="No sign-up needed"
+                data-i18n-te="నమోదు అవసరం లేదు">No sign-up needed</span></span>
+        </div>
+      </div>
+
+      <!-- ───────────────────────── ASK CARD ───────────────────────── -->
+      <div class="ask-card" id="ask">
+        <h2 class="ask-title" data-i18n-en="How can we help you?"
+           data-i18n-te="మేము మీకు ఎలా సహాయం చేయగలం?">How can we help you?</h2>
+
+        <div class="mic-zone">
+          <button type="button" id="micBtn" class="mic-btn" aria-describedby="micHint">
+            <span class="mic-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor"
+                   stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+                <path d="M5 10v1a7 7 0 0 0 14 0v-1"></path>
+                <line x1="12" y1="18" x2="12" y2="22"></line>
+              </svg>
+            </span>
+            <span class="mic-label" data-i18n-en="Tap to speak"
+                   data-i18n-te="మాట్లాడటానికి నొక్కండి">Tap to speak</span>
+          </button>
+          <p id="micHint" class="mic-hint" data-i18n-en="Uses your browser's speech recognition — no recording is stored."
+             data-i18n-te="మీ బ్రౌజర్ స్పీచ్ రికగ్నిషన్ ఉపయోగిస్తుంది — రికార్డింగ్ ఎక్కడా సేవ్ కాదు.">
+            Uses your browser's speech recognition — no recording is stored.
+          </p>
+        </div>
+
+        <div class="samples">
+          <span class="samples-label" data-i18n-en="Or try an example:"
+                 data-i18n-te="లేదా ఉదాహరణ ప్రయత్నించండి:">Or try an example:</span>
+          <div class="sample-chips" id="sampleChips"></div>
+        </div>
+
+        <label class="field-label" for="utterance" data-i18n-en="Or write it here"
+               data-i18n-te="లేదా ఇక్కడ రాయండి">Or write it here</label>
+        <textarea id="utterance" rows="3" spellcheck="false"
+                  placeholder="e.g. I am 45, a farmer in Warangal with 2 acres of land"
+                  data-i18n-ph-en="e.g. I am 45, a farmer in Warangal with 2 acres of land"
+                  data-i18n-ph-te="ఉదా: నేను 45, వరంగల్‌లో రైతను, 2 ఎకరాలు భూమి ఉంది"></textarea>
+
+        <button type="button" id="analyzeBtn" class="primary-btn" data-i18n-en="Find my schemes"
+                data-i18n-te="నా పథకాలను కనుగొనండి">Find my schemes</button>
+        <p class="form-note" data-i18n-en="Your answers are used only in your browser to check eligibility."
+           data-i18n-te="మీ సమాచారం అర్హతను తనిఖీ చేయడానికి మీ బ్రౌజర్‌లోనే ఉపయోగపడుతుంది.">
+          Your answers are used only in your browser to check eligibility.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── PROFILE ───────────────────────── -->
+  <section class="wrap section" id="profileSection" hidden>
+    <h2 class="section-title" data-i18n-en="What we understood"
+       data-i18n-te="మేము అర్థం చేసుకున్నది">What we understood</h2>
+    <div class="profile-grid" id="profileGrid"></div>
+    <details class="edit-toggle">
+      <summary data-i18n-en="Something wrong? Tap to edit"
+               data-i18n-te="ఏదైనా తప్పు ఉందా? సరిచేయడానికి నొక్కండి">Something wrong? Tap to edit</summary>
+      <div class="profile-edit" id="profileEdit"></div>
+    </details>
+  </section>
+
+  <!-- ───────────────────────── RESULTS ───────────────────────── -->
+  <section class="wrap section" id="resultsSection" hidden>
+    <div class="results-head">
+      <h2 class="section-title" id="resultsTitle" data-i18n-en="Schemes you may qualify for"
+         data-i18n-te="మీకు అర్హత ఉన్న పథకాలు">Schemes you may qualify for</h2>
+      <div class="pill-row" id="resultCounts"></div>
+    </div>
+
+    <div class="notice" id="liveNotice" hidden>
+      <strong data-i18n-en="Smart explanation:"
+             data-i18n-te="స్మార్ట్ వివరణ:">Smart explanation:</strong>
+      <span id="liveNoticeText"></span>
+    </div>
+
+    <div class="cards" id="resultCards"></div>
+
+    <details class="more-block" id="moreBlock">
+      <summary data-i18n-en="Show schemes we could not decide yet"
+               data-i18n-te="మేము నిర్ణయించలేని పథకాలను చూపించండి">Show schemes we could not decide yet</summary>
+      <div class="cards" id="unknownCards"></div>
+    </details>
+
+    <details class="more-block">
+      <summary data-i18n-en="Show schemes you do not qualify for"
+               data-i18n-te="మీకు అర్హత లేని పథకాలను చూపించండి">Show schemes you do not qualify for</summary>
+      <div class="cards" id="noCards"></div>
+    </details>
+  </section>
+
+  <!-- ───────────────────────── ABOUT ───────────────────────── -->
+  <section class="wrap section" id="about">
+    <h2 class="section-title" data-i18n-en="How this works"
+       data-i18n-te="ఇది ఎలా పనిచేస్తుంది">How this works</h2>
+    <div class="steps">
+      <div class="step">
+        <span class="step-n">1</span>
+        <h3 data-i18n-en="You speak" data-i18n-te="మీరు మాట్లాడతారు">You speak</h3>
+        <p data-i18n-en="Your browser turns your voice into text, in Telugu or English."
+           data-i18n-te="మీ బ్రౌజర్ మీ వాక్యాని తెలుగు లేదా ఇంగ్లీషులో టెక్స్ట్‌గా మారుస్తుంది.">
+          Your browser turns your voice into text, in Telugu or English.</p>
+      </div>
+      <div class="step">
+        <span class="step-n">2</span>
+        <h3 data-i18n-en="We read the details" data-i18n-te="మేము వివరాలు చదువుతాం">We read the details</h3>
+        <p data-i18n-en="Age, state, caste, land and income are pulled out into a simple profile."
+           data-i18n-te="వయస్సు, రాష్ట్రం, కులం, భూమి, ఆదాయం వంటి వివరాలు స్పష్టమైన ప్రొఫైల్‌గా తీసుకొనబడతాయి.">
+          Age, state, caste, land and income are pulled out into a simple profile.</p>
+      </div>
+      <div class="step">
+        <span class="step-n">3</span>
+        <h3 data-i18n-en="We check the rules" data-i18n-te="మేము నియమాలు తనిఖీ చేస్తాం">We check the rules</h3>
+        <p data-i18n-en="Your details are compared against the official eligibility rules for each scheme."
+           data-i18n-te="మీ వివరాలు ప్రతి పథకం అధికారిక అర్హత నియమాలతో పోల్చబడతాయి.">
+          Your details are compared against the official eligibility rules for each scheme.</p>
+      </div>
+      <div class="step">
+        <span class="step-n">4</span>
+        <h3 data-i18n-en="You get the answer" data-i18n-te="మీకు సమాధానం కనుగొనుతుంది">You get the answer</h3>
+        <p data-i18n-en="Matching schemes, the documents you need, and where to apply."
+           data-i18n-te="అర్హమైన పథకాలు, కావాల్సిన పత్రాలు, ఎక్కడ దరఖాస్తు చేయాలో.">
+          Matching schemes, the documents you need, and where to apply.</p>
+      </div>
+    </div>
+
+    <div class="honesty">
+      <h3 data-i18n-en="What we will not do" data-i18n-te="మేము ఏమి చేయము">What we will not do</h3>
+      <ul>
+        <li data-i18n-en="We never invent a scheme, an amount or a document."
+            data-i18n-te="మేము ఏ పథకాన్ని, ఏ మొత్తాన్ని లేదా పత్రాన్ని కల్పించం.">
+            We never invent a scheme, an amount or a document.</li>
+        <li data-i18n-en="We never say you do not qualify when we simply do not know yet."
+            data-i18n-te="మేము తెలియకపోతే మీరు అర్హులు కాదని చెప్పం.">
+            We never say you do not qualify when we simply do not know yet.</li>
+        <li data-i18n-en="This is a learning project, not a government service. Always confirm on the official portal."
+            data-i18n-te="ఇది అభ్యసన ప్రాజెక్ట్, ప్రభుత్వ సేవ కాదు. అధికారిక వెబ్‌సైట్‌లో ఎప్పుడూ నిర్ధారించుకోండి.">
+            This is a learning project, not a government service. Always confirm on the official portal.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-title">Scheme Finder</p>
+      <p class="footer-note" data-i18n-en="Capstone project — AI Scheme Finder for Rural and Low-Literacy Users. K L University Hyderabad."
+         data-i18n-te="క్యాప్‌స్టోన్ ప్రాజెక్ట్ — గ్రామీణ మరియు తక్కువ అక్షరాల వ్యక్తుల కోసం AI యోజనా ఫైండర్. K L యూనివర్సిటీ హైదరాబాద్.">
+         Capstone project — AI Scheme Finder for Rural and Low-Literacy Users. K L University Hyderabad.</p>
+    </div>
+    <div class="footer-links">
+      <a href="https://www.myscheme.gov.in" target="_blank" rel="noopener">myScheme.gov.in</a>
+      <a href="https://www.myscheme.gov.in/schemes" target="_blank" rel="noopener">All schemes</a>
+      <span id="dataStamp"></span>
+    </div>
+  </div>
+</footer>
+
+<script src="static/app.js"></script>
+</body>
+</html>
