@@ -1,0 +1,38 @@
+name: Validate website source
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check website and cached-page compatibility files
+        shell: bash
+        run: |
+          test -f web/index.html
+          test -f web/styles.css
+          test -f web/app.js
+          test -f web/data/schemes.json
+          test -f web/static/styles.css
+          test -f web/static/app.js
+          test -f web/static/data/schemes.json
+          cmp web/app.js web/static/app.js
+          cmp web/data/schemes.json web/static/data/schemes.json
+          grep -qF 'href="styles.css?v=6"' web/index.html
+          grep -qF 'src="app.js?v=8"' web/index.html
+          grep -qF '@import url("../styles.css?v=6");' web/static/styles.css
+
+      - name: Check eligibility rules
+        run: python tests/test_eligibility.py
+
+      - name: Check browser and API parity
+        run: python tests/test_parity.py
