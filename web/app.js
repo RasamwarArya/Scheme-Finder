@@ -8,7 +8,7 @@
 'use strict';
 
 const API_BASE = window.SF_API_BASE || '';       // set to '' for GitHub Pages
-const DATA_URL = 'data/schemes.json';
+const DATA_URLS = ['data/schemes.json', 'static/data/schemes.json'];
 
 const STATE = {
   lang: 'en',
@@ -29,6 +29,7 @@ const T = {
     steps: 'How to apply', official: 'Official page', explain: 'Explain simply',
     speak: 'Listen', noResults: 'We could not check any scheme yet. Please add a few more details.',
     err: 'Something went wrong. Please try again.',
+    dataUnavailable: 'We could not load the scheme list. Refresh the page and try again.',
     needTitle: 'One more detail and we can check',
     needOne: 'Tell us',
     needMore: 'Tell us',
@@ -45,6 +46,7 @@ const T = {
     steps: 'ఎలా దరఖాస్తు చేయాలి', official: 'అధికారిక పేజీ', explain: 'సులభంగా వివరించండి',
     speak: 'వినండి', noResults: 'ఇంకా ఏ పథకాన్నీ తనిఖీ చేయలేకపోయాము. కొన్ని వివరాలు జోడించండి.',
     err: 'ఏదో తప్పు జరిగింది. దయచేసి మళ్లీ ప్రయత్నించండి.',
+    dataUnavailable: 'పథకాల జాబితా లోడ్ కాలేదు. పేజీని మళ్లీ తెరిచి ప్రయత్నించండి.',
     needTitle: 'ఇంకా ఒక వివరం చాలు',
     needOne: 'చెప్పండి',
     needMore: 'చెప్పండి',
@@ -120,9 +122,18 @@ function applyLanguage() {
 
 /* ── corpus ───────────────────────────────────────────── */
 async function loadSchemes() {
-  const res = await fetch(DATA_URL, { cache: 'no-cache' });
-  if (!res.ok) throw new Error('corpus fetch failed: ' + res.status);
-  STATE.schemes = await res.json();
+  let lastError = null;
+  for (const url of DATA_URLS) {
+    try {
+      const res = await fetch(url, { cache: 'no-cache' });
+      if (!res.ok) throw new Error('corpus fetch failed: ' + res.status);
+      const schemes = await res.json();
+      if (!Array.isArray(schemes) || !schemes.length) throw new Error('corpus is empty');
+      STATE.schemes = schemes;
+      break;
+    } catch (err) { lastError = err; }
+  }
+  if (!STATE.schemes.length) throw lastError || new Error('corpus unavailable');
   const stamp = STATE.schemes[0] && STATE.schemes[0].verified_on;
   if (stamp) $('#dataStamp').textContent = 'Data verified ' + stamp;
 }
@@ -475,6 +486,7 @@ function renderProfile() {
     input.addEventListener('change', () => {
       STATE.profile[key] = input.value === '' ? null
         : (type === 'number' ? Number(input.value) : input.value);
+      if (key === 'family_type') STATE.profile.family_type_stated = Boolean(input.value);
       recompute();
     });
     label.appendChild(input);
@@ -588,6 +600,18 @@ function renderResults() {
 
   sec.hidden = false;
   $('#resultsTitle').textContent = t('youMay');
+
+  if (!STATE.schemes.length) {
+    $('#resultCounts').innerHTML = '';
+    const card = document.createElement('div');
+    card.className = 'notice';
+    card.textContent = t('dataUnavailable');
+    $('#resultCards').replaceChildren(card);
+    $('#unknownCards').innerHTML = '';
+    $('#noCards').innerHTML = '';
+    $('#moreBlock').hidden = true;
+    return;
+  }
 
   const counts = $('#resultCounts');
   counts.innerHTML = '';
@@ -793,7 +817,7 @@ async function boot() {
     await loadSchemes();
   } catch (e) {
     $('#liveNotice').hidden = false;
-    $('#liveNoticeText').textContent = t('err');
+    $('#liveNoticeText').textContent = t('dataUnavailable');
   }
   /* The live Python API (profile extraction + explanation) is used when this page is
      served by it. On GitHub Pages there is no backend, so the site runs the same rule
