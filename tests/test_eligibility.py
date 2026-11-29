@@ -39,7 +39,7 @@ def test_corpus_integrity() -> None:
     recs = load_corpus()
     check("corpus is not empty", len(recs) > 0, f"got {len(recs)}")
     check("every record has a source_url",
-          all(r["source_url"].startswith("https://www.myscheme.gov.in/schemes/") for r in recs))
+          all(r["source_url"].startswith("https://") for r in recs))
     check("every record has a verified_on date", all(r.get("verified_on") for r in recs))
     check("every record has Telugu content", all(r["has_telugu"] for r in recs))
     check("every record has structured rules", all(r["has_rules"] for r in recs))
@@ -78,20 +78,67 @@ def test_state_rule() -> None:
 # --------------------------------------------------------------------------
 def test_age_rule() -> None:
     print("\n[age rule]")
-    klp = scheme("klp")  # age band 18-35
-    too_young = evaluate(Profile(age=15, gender="female", state="Telangana", caste="sc"), klp)
-    too_old = evaluate(Profile(age=45, gender="female", state="Telangana", caste="sc"), klp)
+    klp = scheme("klp")  # source text states a minimum age of 18; no maximum
+    too_young = evaluate(Profile(age=17, gender="female", state="Telangana", caste="sc"), klp)
+    older_bride = evaluate(Profile(age=45, gender="female", state="Telangana", caste="sc"), klp)
     just_right = evaluate(Profile(age=25, gender="female", state="Telangana", caste="sc"), klp)
 
     check("under-age applicant is ineligible", too_young.status == INELIGIBLE,
           f"got {too_young.status}: {too_young.reasons}")
-    check("over-age applicant is ineligible", too_old.status == INELIGIBLE,
-          f"got {too_old.status}: {too_old.reasons}")
+    check("no unsupported upper age limit rejects a 45-year-old bride",
+          older_bride.status != INELIGIBLE,
+          f"got {older_bride.status}: {older_bride.reasons}")
     check("in-range applicant is not ineligible", just_right.status != INELIGIBLE,
           f"got {just_right.status}: {just_right.reasons}")
     check("age failure explains the bound",
-          any("18" in r or "35" in r for r in too_young.reasons + too_old.reasons),
-          str(too_young.reasons + too_old.reasons))
+          any("18" in r for r in too_young.reasons),
+          str(too_young.reasons))
+
+
+# --------------------------------------------------------------------------
+def test_age_bounds_match_explicit_scheme_text() -> None:
+    print("\n[age rule provenance]")
+    expected = {
+        "klp": {"general": {"gte": 18}},
+        "sms": {"general": {"gte": 18}},
+        "rythu-bima": {"general": {"gte": 18, "lte": 59}},
+        "farmer-insurance": {"general": {"gte": 18, "lte": 60}},
+        "dalit-bandhu": {"sc": {"gte": 25, "lte": 50}},
+        "kcr-nutrition-kit": {"female": {"gte": 18}},
+        "mgs-tbocwwb": {"general": {"gte": 18}},
+        "mgnrega": {"general": {"gte": 18}},
+        "pmuy2": {"female": {"gte": 18}},
+    }
+    actual = {rec["id"]: rec.get("rules", {}).get("age_bounds", {})
+              for rec in load_corpus()}
+    check("age cutoffs match reviewed scheme criteria",
+          actual == {sid: expected.get(sid, {}) for sid in actual},
+          str({sid: bounds for sid, bounds in actual.items()
+               if bounds != expected.get(sid, {})}))
+
+
+# --------------------------------------------------------------------------
+def test_current_scheme_data_is_not_stale() -> None:
+    print("\n[current scheme data]")
+    klp = scheme("klp")
+    klp_eligibility = " ".join(klp["eligibility_en"])
+    check("Kalyana Lakshmi income varies for rural BC/EBC families",
+          "₹1,50,000 in rural areas" in klp_eligibility
+          and "minority" in klp_eligibility.lower(), klp_eligibility)
+    check("Kalyana Lakshmi has Telangana primary sources",
+          any("telangana.gov.in" in u for u in klp.get("official_sources", [])),
+          str(klp.get("official_sources")))
+
+    pmay = scheme("pmay-u")
+    pmay_text = " ".join(pmay.get("eligibility_en", []))
+    check("PMAY source is the current PMAY-U 2.0 guidance",
+          pmay["source_url"] == "https://pmay-urban.gov.in/pmay-u-2.0-guidelines",
+          pmay["source_url"])
+    check("PMAY-U 2.0 uses the current 9-lakh MIG ceiling",
+          "₹9,00,000" in pmay_text and "₹18,00,000" not in pmay_text,
+          pmay_text)
+    check("PMAY-U 2.0 includes the 20-year housing-benefit exclusion",
+          "20 years" in pmay_text, pmay_text)
 
 
 # --------------------------------------------------------------------------
@@ -211,6 +258,8 @@ def test_no_llm_in_decision_path() -> None:
 # --------------------------------------------------------------------------
 def run_all() -> int:
     for fn in (test_corpus_integrity, test_state_rule, test_age_rule,
+               test_age_bounds_match_explicit_scheme_text,
+               test_current_scheme_data_is_not_stale,
                test_unknown_is_not_a_no, test_scheme_for_rule,
                test_demographic_restriction, test_gender_from_source_text,
                test_match_ranking,
