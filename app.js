@@ -8,7 +8,7 @@
 'use strict';
 
 const API_BASE = window.SF_API_BASE || '';       // set to '' for GitHub Pages
-const DATA_URL = 'data/schemes.json';
+const DATA_URLS = ['data/schemes.json', 'static/data/schemes.json'];
 
 const STATE = {
   lang: 'en',
@@ -29,6 +29,7 @@ const T = {
     steps: 'How to apply', official: 'Official page', explain: 'Explain simply',
     speak: 'Listen', noResults: 'We could not check any scheme yet. Please add a few more details.',
     err: 'Something went wrong. Please try again.',
+    dataUnavailable: 'We could not load the scheme list. Refresh the page and try again.',
     needTitle: 'One more detail and we can check',
     needOne: 'Tell us',
     needMore: 'Tell us',
@@ -36,7 +37,8 @@ const T = {
     needDone: 'We have everything we need for these schemes.',
     age: 'Age', gender: 'Gender', state: 'State', caste: 'Caste',
     occupation: 'Work', land: 'Land (acres)', income: 'Annual income (Rs)',
-    family: 'Family type', disability: 'Disability', unknown: 'Not given',
+    family: 'Family type', disability: 'Disability', widowed: 'Widowed',
+    yes: 'Yes', no: 'No', unknown: 'Not given',
   },
   te: {
     youMay: 'మీకు అర్హత ఉన్న పథకాలు',
@@ -45,6 +47,7 @@ const T = {
     steps: 'ఎలా దరఖాస్తు చేయాలి', official: 'అధికారిక పేజీ', explain: 'సులభంగా వివరించండి',
     speak: 'వినండి', noResults: 'ఇంకా ఏ పథకాన్నీ తనిఖీ చేయలేకపోయాము. కొన్ని వివరాలు జోడించండి.',
     err: 'ఏదో తప్పు జరిగింది. దయచేసి మళ్లీ ప్రయత్నించండి.',
+    dataUnavailable: 'పథకాల జాబితా లోడ్ కాలేదు. పేజీని మళ్లీ తెరిచి ప్రయత్నించండి.',
     needTitle: 'ఇంకా ఒక వివరం చాలు',
     needOne: 'చెప్పండి',
     needMore: 'చెప్పండి',
@@ -52,7 +55,8 @@ const T = {
     needDone: 'ఈ పథకాల కోసం మనకు కావలసిన సమాచారం అందేంది.',
     age: 'వయస్సు', gender: 'లింగం', state: 'రాష్ట్రం', caste: 'కులం',
     occupation: 'వ్యాపారం', land: 'భూమి (ఎకరాలు)', income: 'సంవత్సర ఆదాయం (రూ.)',
-    family: 'కుటుంబ రకం', disability: 'వికలాంగత', unknown: 'ఇవ్వలేదు',
+    family: 'కుటుంబ రకం', disability: 'వికలాంగత', widowed: 'వితంతువు',
+    yes: 'అవును', no: 'కాదు', unknown: 'ఇవ్వలేదు',
   },
 };
 
@@ -120,9 +124,18 @@ function applyLanguage() {
 
 /* ── corpus ───────────────────────────────────────────── */
 async function loadSchemes() {
-  const res = await fetch(DATA_URL, { cache: 'no-cache' });
-  if (!res.ok) throw new Error('corpus fetch failed: ' + res.status);
-  STATE.schemes = await res.json();
+  let lastError = null;
+  for (const url of DATA_URLS) {
+    try {
+      const res = await fetch(url, { cache: 'no-cache' });
+      if (!res.ok) throw new Error('corpus fetch failed: ' + res.status);
+      const schemes = await res.json();
+      if (!Array.isArray(schemes) || !schemes.length) throw new Error('corpus is empty');
+      STATE.schemes = schemes;
+      break;
+    } catch (err) { lastError = err; }
+  }
+  if (!STATE.schemes.length) throw lastError || new Error('corpus unavailable');
   const stamp = STATE.schemes[0] && STATE.schemes[0].verified_on;
   if (stamp) $('#dataStamp').textContent = 'Data verified ' + stamp;
 }
@@ -133,27 +146,102 @@ const GENDERS = ['female', 'male', 'other', ''];
 const STATES = ['Telangana', 'Andhra Pradesh', ''];
 
 function localExtract(text) {
-  /* Fallback rule-based extraction used when the live API is not reachable
-     (e.g. the static site on GitHub Pages). Deliberately conservative:
-     it only fills a field when the words are clearly present. */
-  const s = text.toLowerCase();
+  /* Local fallback for the static site. Keep this field-by-field so a partial
+     API/LLM response never discards facts we can read directly from the transcript. */
+  const s = String(text || '').toLowerCase().replace(/[‘’]/g, "'");
   const out = {};
-  const age = s.match(/(\d{1,3})\s*(?:years?|yrs?|వయస్సు|సంవత్సరాల)/) ||
-              s.match(/(?:i am|i'm|age|aged)\s*(\d{1,3})\b/) ||
-              s.match(/(\d{1,3})\s*ఉండ/) ||
-              s.match(/(\d{1,3})\s*(?:సంవత్సర)/);
-  if (age) out.age = parseInt(age[1], 10);
-  if (/\b(female|woman|girl|woman|అమ్మాయి|మహిళ)\b/.test(s)) out.gender = 'female';
-  else if (/\b(male|man|boy|అడవిరి|పురుష)\b/.test(s)) out.gender = 'male';
-  const dist = s.match(/\b(warangal|hanamkonda|nizamabad|karimnagar|hyderabad|warangal)\b/);
-  if (dist) out.state = 'Telangana';
-  else if (/\b(guntur|rajahmundry|visakhapatnam|amravati)\b/.test(s)) out.state = 'Andhra Pradesh';
-  if (/\b(farmer|farmer|రైత)\b/.test(s)) out.occupation = 'farmer';
-  const land = s.match(/(\d+(?:\.\d+)?)\s*(?:acres?|acre|ఎకరాలు)/);
-  if (land) out.land_acres = parseFloat(land[1]);
-  const inc = s.match(/(?:income|ఆదాయం)\D{0,12}(\d[\d,]{2,})/);
-  if (inc) out.annual_income = parseInt(inc[1].replace(/,/g, ''), 10);
-  if (/\b(widow|వితంతు)\b/.test(s)) out.widowed = true;
+  const has = (re) => re.test(s);
+  const age = s.match(/(?:\b(?:i am(?: a)?|i'm(?: a)?|age|aged|my age is)\s*)(\d{1,3})\b/) ||
+    s.match(/\b(\d{1,3})\s*-?\s*(?:years?\s*-?\s*old|years?|yrs?|yr\b)/) ||
+    s.match(/(?:నా వయసు|నాకు|వయస్సు)\s*(\d{1,3})\b/) ||
+    s.match(/\b(\d{1,3})\s*(?:ఏళ్లు|ఏళ్ల|సంవత్సరాలు|సంవత్సరాల|సంవత్సరం)/);
+  if (age && Number(age[1]) >= 0 && Number(age[1]) <= 120) out.age = Number(age[1]);
+
+  if (has(/\b(female|woman|women|girl)\b/) ||
+      ['మహిళ', 'స్త్రీ', 'అమ్మాయి', 'ఆడవారు', 'ఆడపిల్ల'].some((w) => s.includes(w))) out.gender = 'female';
+  else if (has(/\b(male|man|men|boy)\b/) ||
+      ['పురుషుడు', 'పురుష', 'మగవారు', 'అబ్బాయి'].some((w) => s.includes(w))) out.gender = 'male';
+  else if (has(/\b(transgender|trans)\b/) || s.includes('ట్రాన్స్ జెండర్')) out.gender = 'other';
+
+  const states = [
+    ['telangana', 'telangana'], ['andhra pradesh', 'andhra pradesh'],
+    ['తెలంగాణ', 'telangana'], ['ఆంధ్రప్రదేశ్', 'andhra pradesh'],
+    ['ఆంధ్ర ప్రదేశ్', 'andhra pradesh'],
+  ];
+  const districts = [
+    ['warangal', 'telangana'], ['hanamkonda', 'telangana'], ['nizamabad', 'telangana'],
+    ['karimnagar', 'telangana'], ['hyderabad', 'telangana'], ['khammam', 'telangana'],
+    ['siddipet', 'telangana'], ['mahbubnagar', 'telangana'], ['adilabad', 'telangana'],
+    ['guntur', 'andhra pradesh'], ['rajahmundry', 'andhra pradesh'],
+    ['visakhapatnam', 'andhra pradesh'], ['amaravati', 'andhra pradesh'], ['kurnool', 'andhra pradesh'],
+    ['హనుమకొండ', 'telangana'], ['నిజామాబాద్', 'telangana'], ['కరీంనగర్', 'telangana'],
+    ['హైదరాబాద్', 'telangana'], ['ఖమ్మం', 'telangana'], ['సిద్దిపేట', 'telangana'],
+    ['ఆదిలాబాద్', 'telangana'], ['గుంటూరు', 'andhra pradesh'], ['విశాఖపట్నం', 'andhra pradesh'],
+    ['కర్నూలు', 'andhra pradesh'],
+  ];
+  const stateHit = states.find(([name]) => s.includes(name)) ||
+    districts.find(([name]) => /[a-z]/i.test(name) ? new RegExp(`\\b${name}\\b`).test(s) : s.includes(name));
+  if (stateHit) out.state = stateHit[1] === 'telangana' ? 'Telangana' : 'Andhra Pradesh';
+
+  if (has(/\b(farmer|farmers|farming|agricultur(?:e|al worker|al labourer|al laborer))\b/) ||
+      ['రైతు', 'రైతును', 'వ్యవసాయ కూలీ', 'వ్యవసాయ కార్మికుడు'].some((w) => s.includes(w))) out.occupation = 'farmer';
+  else {
+    const jobs = [
+      [/\b(student|studying|college student)\b/, 'student'],
+      [/\b(daily wage|wage labourer|wage laborer|labourer|laborer|worker)\b/, 'worker'],
+      [/\b(teacher|driver|auto driver|shopkeeper|vendor|weaver|artisan|fisherman|fisherwoman)\b/, null],
+      [/\b(unemployed|not working|looking for work)\b/, 'unemployed'],
+    ];
+    for (const [re, value] of jobs) {
+      const m = s.match(re);
+      if (m) { out.occupation = value || m[1]; break; }
+    }
+  }
+
+  const land = s.match(/(\d+(?:\.\d+)?)\s*(?:acres?|acre|ac\b|ఎకరాలు|ఎకరాల|ఎకరం)/);
+  if (land) out.land_acres = Number(land[1]);
+
+  const amount = '(?:₹|rs\\.?\\s*)?(\\d[\\d,]*(?:\\.\\d+)?)\\s*(crores?|cr|lakhs?|lacs?|lakh|lac|thousands?|k)?';
+  const inc = s.match(new RegExp('(?:annual|yearly|family|monthly|per month|income|earnings?|salary|ఆదాయం|సంపాదన)[^\\d₹]{0,24}' + amount));
+  if (inc) {
+    const multiplier = /^(?:crore|crores|cr)$/i.test(inc[2] || '') ? 10000000
+      : /^(?:lakh|lakhs|lac|lacs)$/i.test(inc[2] || '') ? 100000
+      : /^(?:thousand|thousands|k)$/i.test(inc[2] || '') ? 1000 : 1;
+    const parsed = Math.round(Number(inc[1].replace(/,/g, '')) * multiplier);
+    if (Number.isFinite(parsed) && parsed >= 0) out.annual_income =
+      /\bmonthly\b|\bper month\b|నెలవారీ/.test(s) ? parsed * 12 : parsed;
+  }
+
+  const casteRules = [
+    ['sc', /\b(sc|scheduled caste|dalit)\b/], ['st', /\b(st|scheduled tribe|adivasi|tribal)\b/],
+    ['obc', /\b(obc|o\.b\.c\.?|backward class|bc community)\b/],
+    ['ews', /\b(ews|economically weaker section)\b/],
+    ['minority', /\b(minority|minorities)\b/], ['general', /\b(general category|general caste|open category)\b/],
+  ];
+  const casteHit = casteRules.find(([, re]) => re.test(s));
+  if (casteHit) out.caste = casteHit[0];
+  else if (['ఎస్సీ', 'దళిత'].some((w) => s.includes(w))) out.caste = 'sc';
+  else if (['ఎస్టీ', 'ఆదివాసి'].some((w) => s.includes(w))) out.caste = 'st';
+  else if (['ఓబీసీ', 'బీసీ'].some((w) => s.includes(w))) out.caste = 'obc';
+  else if (s.includes('ఈడబ్ల్యూఎస్')) out.caste = 'ews';
+
+  const booleanField = (positive, negative) => {
+    if (negative.test(s)) return false;
+    return positive.test(s) ? true : null;
+  };
+  const disability = booleanField(
+    /\b(disabled|disability|person with disabilities)\b|వికలాంగ|దివ్యాంగ|వైకల్యం/,
+    /\b(?:not|never|without)\s+(?:disabled|a disability)|\bno disability\b|వికలాంగత లేదు|వైకల్యం లేదు/);
+  if (disability !== null) out.disability = disability;
+  const widowed = booleanField(/\b(widow|widowed)\b|వితంతు|వితంతువు/,
+    /\b(?:not|never)\s+widowed\b|\bnot a widow\b|వితంతువు కాదు|వితంతువు కాను/);
+  if (widowed !== null) out.widowed = widowed;
+
+  if (/\b(my family|our family|family of \w+|family income|for my family|for our family|household)\b|మా కుటుంబం|నా కుటుంబం|కుటుంబం కోసం|కుటుంబ ఆదాయం/.test(s)) {
+    out.family_type = 'Family'; out.family_type_stated = true;
+  } else if (/\b(individual|single person|just me)\b|వ్యక్తిగతంగా|ఒంటరిగా/.test(s)) {
+    out.family_type = 'Individual'; out.family_type_stated = true;
+  }
   return out;
 }
 
@@ -167,7 +255,14 @@ async function extractProfile(text) {
       });
       if (res.ok) {
         const data = await res.json();
-        if (data.profile) return { profile: data.profile, source: 'api' };
+        if (data.profile) {
+          const profile = { ...data.profile };
+          const local = localExtract(text);
+          Object.keys(local).forEach((key) => {
+            if (profile[key] == null || profile[key] === '') profile[key] = local[key];
+          });
+          return { profile, source: 'api' };
+        }
       }
     } catch (err) { /* fall through to local */ }
   }
@@ -408,7 +503,8 @@ const PROFILE_FIELDS = [
   ['age', 'age', 'number'], ['gender', 'gender', 'select'], ['state', 'state', 'select'],
   ['caste', 'caste', 'select'], ['occupation', 'occupation', 'text'],
   ['land_acres', 'land', 'number'], ['annual_income', 'income', 'number'],
-  ['family_type', 'family', 'select'],
+  ['family_type', 'family', 'select'], ['disability', 'disability', 'boolean'],
+  ['widowed', 'widowed', 'boolean'],
 ];
 
 function profileValue(p, key) {
@@ -447,7 +543,8 @@ function renderProfile() {
     const dt = document.createElement('dt');
     dt.textContent = t(labelKey);
     const dd = document.createElement('dd');
-    dd.textContent = val == null ? t('unknown') : String(val);
+    dd.textContent = val == null ? t('unknown')
+      : (typeof val === 'boolean' ? (val ? t('yes') : t('no')) : String(val));
     dl.append(dt, dd);
     grid.appendChild(dl);
   });
@@ -458,13 +555,15 @@ function renderProfile() {
     const label = document.createElement('label');
     label.textContent = t(labelKey);
     let input;
-    if (type === 'select') {
+    if (type === 'select' || type === 'boolean') {
       input = document.createElement('select');
-      const opts = key === 'gender' ? GENDERS : key === 'state' ? STATES : key === 'caste' ? CASTES : ['', 'Family', 'Individual'];
+      const opts = type === 'boolean' ? ['', 'true', 'false']
+        : key === 'gender' ? GENDERS : key === 'state' ? STATES : key === 'caste' ? CASTES : ['', 'Family', 'Individual'];
       opts.forEach((o) => {
         const opt = document.createElement('option');
-        opt.value = o; opt.textContent = o || '—';
-        if ((p[key] || '') === o) opt.selected = true;
+        opt.value = o;
+        opt.textContent = type === 'boolean' ? (o === 'true' ? t('yes') : o === 'false' ? t('no') : '—') : (o || '—');
+        if (type === 'boolean' ? String(p[key]) === o : (p[key] || '') === o) opt.selected = true;
         input.appendChild(opt);
       });
     } else {
@@ -474,7 +573,8 @@ function renderProfile() {
     }
     input.addEventListener('change', () => {
       STATE.profile[key] = input.value === '' ? null
-        : (type === 'number' ? Number(input.value) : input.value);
+        : (type === 'number' ? Number(input.value) : type === 'boolean' ? input.value === 'true' : input.value);
+      if (key === 'family_type') STATE.profile.family_type_stated = Boolean(input.value);
       recompute();
     });
     label.appendChild(input);
@@ -588,6 +688,18 @@ function renderResults() {
 
   sec.hidden = false;
   $('#resultsTitle').textContent = t('youMay');
+
+  if (!STATE.schemes.length) {
+    $('#resultCounts').innerHTML = '';
+    const card = document.createElement('div');
+    card.className = 'notice';
+    card.textContent = t('dataUnavailable');
+    $('#resultCards').replaceChildren(card);
+    $('#unknownCards').innerHTML = '';
+    $('#noCards').innerHTML = '';
+    $('#moreBlock').hidden = true;
+    return;
+  }
 
   const counts = $('#resultCounts');
   counts.innerHTML = '';
@@ -793,7 +905,7 @@ async function boot() {
     await loadSchemes();
   } catch (e) {
     $('#liveNotice').hidden = false;
-    $('#liveNoticeText').textContent = t('err');
+    $('#liveNoticeText').textContent = t('dataUnavailable');
   }
   /* The live Python API (profile extraction + explanation) is used when this page is
      served by it. On GitHub Pages there is no backend, so the site runs the same rule
