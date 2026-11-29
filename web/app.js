@@ -8,7 +8,7 @@
 'use strict';
 
 const API_BASE = window.SF_API_BASE || '';       // set to '' for GitHub Pages
-const DATA_URLS = ['data/schemes.json', 'static/data/schemes.json'];
+const DATA_URLS = ['data/schemes.json?v=20261130', 'static/data/schemes.json?v=20261130'];
 
 const STATE = {
   lang: 'en',
@@ -151,8 +151,9 @@ function localExtract(text) {
   const s = String(text || '').toLowerCase().replace(/[‘’]/g, "'");
   const out = {};
   const has = (re) => re.test(s);
-  const age = s.match(/(?:\b(?:i am(?: a)?|i'm(?: a)?|age|aged|my age is)\s*)(\d{1,3})\b/) ||
+  const age = s.match(/(?:\b(?:i am(?: a)?|i'm(?: a)?|i have|age(?: is)?|aged|my age is)\s*)(\d{1,3})\b/) ||
     s.match(/\b(\d{1,3})\s*-?\s*(?:years?\s*-?\s*old|years?|yrs?|yr\b)/) ||
+    s.match(/\b(\d{1,3})\s*(?:years?|yrs?|yr)\s*(?:of age|age)\b/) ||
     s.match(/(?:నా వయసు|నాకు|వయస్సు)\s*(\d{1,3})\b/) ||
     s.match(/\b(\d{1,3})\s*(?:ఏళ్లు|ఏళ్ల|సంవత్సరాలు|సంవత్సరాల|సంవత్సరం)/);
   if (age && Number(age[1]) >= 0 && Number(age[1]) <= 120) out.age = Number(age[1]);
@@ -196,13 +197,22 @@ function localExtract(text) {
       const m = s.match(re);
       if (m) { out.occupation = value || m[1]; break; }
     }
+    if (!out.occupation) {
+      const work = s.match(/\b(?:i work as|i work in|working as|works as|my job is|my work is|my occupation is)\s+(?:an?\s+)?([a-z][a-z -]{0,28})/);
+      if (work) {
+        const job = work[1].split(/\b(?:in|at|for|and|with|from)\b|[,.;]/)[0]
+          .trim().replace(/\s+/g, ' ').replace(/^(?:a|an|the)\s+/, '');
+        if (job) out.occupation = job;
+      }
+    }
   }
 
   const land = s.match(/(\d+(?:\.\d+)?)\s*(?:acres?|acre|ac\b|ఎకరాలు|ఎకరాల|ఎకరం)/);
   if (land) out.land_acres = Number(land[1]);
 
   const amount = '(?:₹|rs\\.?\\s*)?(\\d[\\d,]*(?:\\.\\d+)?)\\s*(crores?|cr|lakhs?|lacs?|lakh|lac|thousands?|k)?';
-  const inc = s.match(new RegExp('(?:annual|yearly|family|monthly|per month|income|earnings?|salary|ఆదాయం|సంపాదన)[^\\d₹]{0,24}' + amount));
+  const inc = s.match(new RegExp('(?:annual|yearly|family|monthly|per month|income|earnings?|salary|ఆదాయం|సంపాదన)[^\\d₹]{0,24}' + amount)) ||
+    s.match(new RegExp(amount + '[^\\d]{0,24}(?:per month|monthly|per year|yearly|annually|నెలవారీ|సంవత్సరానికి)'));
   if (inc) {
     const multiplier = /^(?:crore|crores|cr)$/i.test(inc[2] || '') ? 10000000
       : /^(?:lakh|lakhs|lac|lacs)$/i.test(inc[2] || '') ? 100000
@@ -257,9 +267,16 @@ async function extractProfile(text) {
         const data = await res.json();
         if (data.profile) {
           const profile = { ...data.profile };
+          // The Python API names this key `caste_category`; the browser profile and
+          // eligibility engine use `caste`. Preserve either shape at the boundary.
+          if (profile.caste == null && profile.caste_category != null) {
+            profile.caste = profile.caste_category;
+          }
           const local = localExtract(text);
           Object.keys(local).forEach((key) => {
-            if (profile[key] == null || profile[key] === '') profile[key] = local[key];
+            // A value read directly from the utterance is stronger evidence than
+            // an incomplete or contradictory model response.
+            profile[key] = local[key];
           });
           return { profile, source: 'api' };
         }

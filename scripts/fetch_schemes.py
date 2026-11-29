@@ -24,6 +24,7 @@ import urllib.error
 import urllib.request
 from datetime import date
 from pathlib import Path
+from scheme_overrides import SCHEME_OVERRIDES, VERIFIED_AGE_BOUNDS
 
 BASE = "https://www.myscheme.gov.in/api/apisetu"
 ROOT = Path(__file__).resolve().parent.parent
@@ -318,13 +319,17 @@ def build_record(slug: str, index: dict[str, dict]) -> dict | None:
         "verified_on": date.today().isoformat(),
     }
 
+    # Apply reviewed bilingual/source corrections after the API snapshot so a
+    # future refresh cannot reintroduce stale PMAY-U or unsupported KLP criteria.
+    rec.update(SCHEME_OVERRIDES.get(slug, {}))
+
     # structured eligibility straight from the government's search index
     f = index_fields_for(slug, rec["name_en"], index) or {}
     rec["rules"] = {
         "level": f.get("level"),
         "beneficiary_states": f.get("beneficiaryState") or [],
         "scheme_for": f.get("schemeFor"),
-        "age_bounds": f.get("age") or {},
+        "age_bounds": VERIFIED_AGE_BOUNDS.get(slug, {}),
         "close_date": f.get("schemeCloseDate"),
         "priority": f.get("priority"),
     }

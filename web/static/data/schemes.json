@@ -8,20 +8,25 @@
   "ministry": "",
   "category": "Social welfare & Empowerment; Women and Child",
   "scheme_for": "Family",
-  "benefit_summary_en": "• One-time financial assistance of ₹1,00,116/- for unmarried SC/ST and minority girls at the time of marriage.\n• One-time financial assistance of ₹1,25,145/- for disabled girls, irrespective of caste, under the Rights of Persons with Disabilities Act, 2016.\n• The amount is directly credited to the bride’s bank account.\n• Only one-time assistance is allowed in a lifetime.",
-  "benefit_summary_te": "• పెళ్లి సమయంలో పెళ్లికాని ఎస్సీ/ఎస్టీ మరియు మైనారిటీ బాలికలకు ఒక సారి ఆర్థిక సహాయం ₹ 1,00,116. • వికలాంగుల హక్కుల చట్టం, 2016 కింద కులంతో సంబంధం లేకుండా వికలాంగ బాలికలకు ఒక సారి ₹ 1,25,145 ఆర్థిక సహాయం. • ఈ మొత్తం నేరుగా వధువు బ్యాంకు ఖాతాలోకి జమ అవుతుంది. • జీవితకాలంలో ఒకసారి మాత్రమే సహాయం అనుమతించబడుతుంది",
+  "benefit_summary_en": "One-time financial assistance of ₹1,00,116 for unmarried girls from SC/ST/BC/EBC and minority communities at marriage.\nOne-time financial assistance of ₹1,25,145 is provided for eligible girls with disabilities, irrespective of caste, under the Rights of Persons with Disabilities Act, 2016.\nThe assistance is available once per eligible beneficiary.",
+  "benefit_summary_te": "పెళ్లి సమయంలో ఎస్సీ/ఎస్టీ/బీసీ/ఈబీసీ మరియు మైనారిటీ వర్గాలకు చెందిన పెళ్లికాని బాలికలకు ఒకసారి ₹1,00,116 ఆర్థిక సహాయం అందుతుంది.\nవికలాంగుల హక్కుల చట్టం, 2016 ప్రకారం అర్హత కలిగిన వికలాంగ బాలికలకు కులభేదం లేకుండా ₹1,25,145 ఆర్థిక సహాయం అందుతుంది.\nప్రతి అర్హ లబ్ధిదారునికి ఈ సహాయం ఒక్కసారి మాత్రమే అందుతుంది.",
   "brief_en": "The scheme is designed to support economically disadvantaged families belonging to the SC/ST and minority communities by providing one-time financial assistance for the marriage of their daughters.",
   "brief_te": "ఎస్సీ/ఎస్టీ మరియు మైనారిటీ వర్గాలకు చెందిన ఆర్థికంగా వెనుకబడిన కుటుంబాలకు వారి కుమార్తెల వివాహానికి ఒకసారి ఆర్థిక సహాయం అందించడం ద్వారా ఈ పథకం రూపొందించబడింది.",
   "eligibility_en": [
-   "The applicant should be an unmarried girl belonging to the SC/ST/BC/EBC community.",
+   "The applicant should be an unmarried girl from the SC/ST/BC/EBC or minority community.",
    "The applicant should be a resident of Telangana.",
-   "The applicant should be 18 years of age at the time of marriage.",
-   "The applicant's marriage should be scheduled on or after October 2, 2014.",
-   "The applicant’s parental income should not exceed ₹2,00,000/- per annum.",
-   "> Note: Enhanced financial support is available for disabled girls under Section 24(1) of the Rights of Persons with Disabilities Act, 2016."
+   "The bride must be at least 18 years old at the time of marriage; no upper age limit is stated in the cited Telangana guidance.",
+   "The marriage should be on or after October 2, 2014.",
+   "Annual parental income limits: SC/ST/minority families up to ₹2,00,000; BC/EBC families up to ₹2,00,000 in urban areas and ₹1,50,000 in rural areas.",
+   "Enhanced assistance is available for eligible girls with disabilities under Section 24(1) of the Rights of Persons with Disabilities Act, 2016."
   ],
   "eligibility_te": [
-   "దరఖాస్తుదారు ఎస్సీ/ఎస్టీ/బీసీ/ఈబీసీ వర్గానికి చెందిన పెళ్లికాని అమ్మాయి అయి ఉండాలి. • దరఖాస్తుదారు తెలంగాణ నివాసి అయి ఉండాలి. • వివాహ సమయంలో దరఖాస్తుదారు 18 సంవత్సరాలు నిండి ఉండాలి. • దరఖాస్తుదారుడి వివాహం అక్టోబర్ 2,2014న లేదా ఆ తర్వాత జరగాలి. • దరఖాస్తుదారుడి తల్లిదండ్రుల ఆదాయం సంవత్సరానికి ₹ 2,00,000 మించకూడదు. > గమనికః వికలాంగుల హక్కుల చట్టం, 2016 లోని సెక్షన్ 24 (1) కింద వికలాంగ బాలికలకు మెరుగైన ఆర్థిక సహాయం అందుబాటులో ఉంది."
+   "దరఖాస్తుదారు ఎస్సీ/ఎస్టీ/బీసీ/ఈబీసీ లేదా మైనారిటీ వర్గానికి చెందిన పెళ్లికాని అమ్మాయి అయి ఉండాలి.",
+   "దరఖాస్తుదారు తెలంగాణ నివాసి అయి ఉండాలి.",
+   "వివాహ సమయానికి వధువు కనీసం 18 సంవత్సరాలు నిండి ఉండాలి; సూచించిన తెలంగాణ మార్గదర్శకాల్లో గరిష్ఠ వయోపరిమితి పేర్కొనబడలేదు.",
+   "వివాహం అక్టోబర్ 2, 2014న లేదా ఆ తర్వాత జరగాలి.",
+   "తల్లిదండ్రుల వార్షిక ఆదాయ పరిమితి: ఎస్సీ/ఎస్టీ/మైనారిటీ కుటుంబాలకు ₹2,00,000 వరకు; బీసీ/ఈబీసీ కుటుంబాలకు పట్టణాల్లో ₹2,00,000 వరకు, గ్రామీణ ప్రాంతాల్లో ₹1,50,000 వరకు.",
+   "వికలాంగుల హక్కుల చట్టం, 2016లోని సెక్షన్ 24(1) ప్రకారం అర్హత కలిగిన వికలాంగ బాలికలకు పెంచిన ఆర్థిక సహాయం అందుతుంది."
   ],
   "exclusions_en": [
    "Applicants who have already availed the benefit once are not eligible."
@@ -54,7 +59,13 @@
   "application_steps_en": [],
   "application_steps_te": [],
   "source_url": "https://www.myscheme.gov.in/schemes/klp",
-  "verified_on": "2026-11-27",
+  "official_sources": [
+   "https://medak.telangana.gov.in/scheme/kalyana-lakshmi-shaadi-mubarak/",
+   "https://www.wdsc.telangana.gov.in/PwD/GOs/GO.Ms.No.04%20PwD%20Kalyana%20Lashmi%20Pathakam.PDF",
+   "https://www.des.telangana.gov.in/publications/Socio%20Economic%20Outlook-2024.pdf",
+   "https://telanganaepass.cgg.gov.in/downloads/SCDD-RTIManual.pdf"
+  ],
+  "verified_on": "2026-11-30",
   "rules": {
    "level": "State",
    "beneficiary_states": [
@@ -62,53 +73,8 @@
    ],
    "scheme_for": "Family",
    "age_bounds": {
-    "de-notified, nomadic, and semi-nomadic (dnt) communities": {
-     "gte": 18,
-     "lte": 35
-    },
-    "ews": {
-     "gte": 18,
-     "lte": 35
-    },
-    "female": {
-     "gte": 18,
-     "lte": 35
-    },
     "general": {
-     "gte": 18,
-     "lte": 35
-    },
-    "male": {
-     "gte": 18,
-     "lte": 35
-    },
-    "obc": {
-     "gte": 18,
-     "lte": 35
-    },
-    "particularly vulnerable tribal groups (pvtg)": {
-     "gte": 18,
-     "lte": 35
-    },
-    "person with disability": {
-     "gte": 18,
-     "lte": 35
-    },
-    "sc": {
-     "gte": 18,
-     "lte": 35
-    },
-    "st": {
-     "gte": 18,
-     "lte": 35
-    },
-    "transgender": {
-     "gte": 18,
-     "lte": 35
-    },
-    "widow": {
-     "gte": 18,
-     "lte": 35
+     "gte": 18
     }
    }
   }
@@ -171,6 +137,7 @@
   "application_steps_en": [],
   "application_steps_te": [],
   "source_url": "https://www.myscheme.gov.in/schemes/sms",
+  "official_sources": null,
   "verified_on": "2026-11-27",
   "rules": {
    "level": "State",
@@ -179,33 +146,8 @@
    ],
    "scheme_for": "Family",
    "age_bounds": {
-    "ews": {
-     "gte": 18,
-     "lte": 100
-    },
-    "female": {
-     "gte": 18,
-     "lte": 100
-    },
     "general": {
-     "gte": 18,
-     "lte": 100
-    },
-    "obc": {
-     "gte": 18,
-     "lte": 100
-    },
-    "sc": {
-     "gte": 18,
-     "lte": 100
-    },
-    "st": {
-     "gte": 18,
-     "lte": 100
-    },
-    "widowed": {
-     "gte": 18,
-     "lte": 100
+     "gte": 18
     }
    }
   }
@@ -267,6 +209,7 @@
   "application_steps_en": [],
   "application_steps_te": [],
   "source_url": "https://www.myscheme.gov.in/schemes/mbs-t",
+  "official_sources": null,
   "verified_on": "2026-11-27",
   "rules": {
    "level": "State",
@@ -274,36 +217,7 @@
     "Telangana"
    ],
    "scheme_for": "Individual",
-   "age_bounds": {
-    "ews": {
-     "gte": 18,
-     "lte": 60
-    },
-    "female": {
-     "gte": 18,
-     "lte": 60
-    },
-    "general": {
-     "gte": 18,
-     "lte": 60
-    },
-    "obc": {
-     "gte": 18,
-     "lte": 60
-    },
-    "sc": {
-     "gte": 18,
-     "lte": 60
-    },
-    "st": {
-     "gte": 18,
-     "lte": 60
-    },
-    "widowed": {
-     "gte": 18,
-     "lte": 60
-    }
-   }
+   "age_bounds": {}
   }
  },
  {
@@ -370,6 +284,7 @@
   "application_steps_en": [],
   "application_steps_te": [],
   "source_url": "https://www.myscheme.gov.in/schemes/rttuw",
+  "official_sources": null,
   "verified_on": "2026-11-27",
   "rules": {
    "level": "State",
@@ -377,36 +292,7 @@
     "Telangana"
    ],
    "scheme_for": "Family",
-   "age_bounds": {
-    "ews": {
-     "gte": 18,
-     "lte": 60
-    },
-    "female": {
-     "gte": 18,
-     "lte": 60
-    },
-    "general": {
-     "gte": 18,
-     "lte": 60
-    },
-    "obc": {
-     "gte": 18,
-     "lte": 60
-    },
-    "sc": {
-     "gte": 18,
-     "lte": 60
-    },
-    "st": {
-     "gte": 18,
-     "lte": 60
-    },
-    "widowed": {
-     "gte": 18,
-     "lte": 60
-    }
-   }
+   "age_bounds": {}
   }
  },
  {
@@ -456,6 +342,7 @@
   "application_steps_en": [],
   "application_steps_te": [],
   "source_url": "https://www.myscheme.gov.in/schemes/hrs",
+  "official_sources": null,
   "verified_on": "2026-11-27",
   "rules": {
    "level": "State",
@@ -463,36 +350,7 @@
     "Telangana"
    ],
    "scheme_for": "Individual",
-   "age_bounds": {
-    "ews": {
-     "gte": 18,
-     "lte": 60
-    },
-    "female": {
-     "gte": 18,
-     "lte": 60
-    },
-    "general": {
-     "gte": 18,
-     "lte": 60
-    },
-    "obc": {
-     "gte": 18,
-     "lte": 60
-    },
-    "sc": {
-     "gte": 18,
-     "lte": 60
-    },
-    "st": {
-     "gte": 18,
-     "lte": 60
-    },
-    "widowed": {
-     "gte": 18,
-     "lte": 60
-    }
-   }
+   "age_bounds": {}
   }
  },
  {
@@ -545,6 +403,7 @@
   "application_steps_en": [],
   "application_steps_te": [],
   "source_url": "https://www.myscheme.gov.in/schemes/dr-tbocwwb",
+  "official_sources": null,
   "verified_on": "2026-11-27",
   "rules": {
    "level": "State",
@@ -552,36 +411,7 @@
     "Telangana"
    ],
    "scheme_for": "Individual",
-   "age_bounds": {
-    "ews": {
-     "gte": 18,
-     "lte": 60
-    },
-    "female": {
-     "gte": 18,
-     "lte": 60
-    },
-    "general": {
-     "gte": 18,
-     "lte": 60
-    },
-    "obc": {
-     "gte": 18,
-     "lte": 60
-    },
-    "sc": {
-     "gte": 18,
-     "lte": 60
-    },
-    "st": {
-     "gte": 18,
-     "lte": 60
-    },
-    "widowed": {
-     "gte": 18,
-     "lte": 60
-    }
-   }
+   "age_bounds": {}
   }
  },
  {
@@ -628,6 +458,7 @@
   "application_steps_en": [],
   "application_steps_te": [],
   "source_url": "https://www.myscheme.gov.in/schemes/rythu-bima",
+  "official_sources": null,
   "verified_on": "2026-11-27",
   "rules": {
    "level": "State",
@@ -636,47 +467,7 @@
    ],
    "scheme_for": "Individual",
    "age_bounds": {
-    "ews": {
-     "gte": 18,
-     "lte": 59
-    },
-    "female": {
-     "gte": 18,
-     "lte": 59
-    },
     "general": {
-     "gte": 18,
-     "lte": 59
-    },
-    "male": {
-     "gte": 18,
-     "lte": 59
-    },
-    "obc": {
-     "gte": 18,
-     "lte": 59
-    },
-    "particularly vulnerable tribal groups (pvtg)": {
-     "gte": 18,
-     "lte": 59
-    },
-    "person with disability": {
-     "gte": 18,
-     "lte": 59
-    },
-    "sc": {
-     "gte": 18,
-     "lte": 59
-    },
-    "st": {
-     "gte": 18,
-     "lte": 59
-    },
-    "transgender": {
-     "gte": 18,
-     "lte": 59
-    },
-    "widow": {
      "gte": 18,
      "lte": 59
     }
@@ -726,6 +517,7 @@
   "application_steps_en": [],
   "application_steps_te": [],
   "source_url": "https://www.myscheme.gov.in/schemes/farmer-insurance",
+  "official_sources": null,
   "verified_on": "2026-11-27",
   "rules": {
    "level": "State",
@@ -803,6 +595,7 @@
   "application_steps_en": [],
   "application_steps_te": [],
   "source_url": "https://www.myscheme.gov.in/schemes/dalit-bandhu",
+  "official_sources": null,
   "verified_on": "2026-11-27",
   "rules": {
    "level": "State",
@@ -906,6 +699,7 @@
   "application_steps_en": [],
   "application_steps_te": [],
   "source_url": "https://www.myscheme.gov.in/schemes/haritha-haram",
+  "official_sources": null,
   "verified_on": "2026-11-27",
   "rules": {
    "level": "State",
@@ -913,12 +707,7 @@
     "Telangana"
    ],
    "scheme_for": "Infra",
-   "age_bounds": {
-    "general": {
-     "gte": 18,
-     "lte": 100
-    }
-   }
+   "age_bounds": {}
   }
  },
  {
@@ -968,6 +757,7 @@
   "application_steps_en": [],
   "application_steps_te": [],
   "source_url": "https://www.myscheme.gov.in/schemes/kcr-nutrition-kit",
+  "official_sources": null,
   "verified_on": "2026-11-27",
   "rules": {
    "level": "State",
@@ -976,33 +766,8 @@
    ],
    "scheme_for": "Individual",
    "age_bounds": {
-    "ews": {
-     "gte": 18,
-     "lte": 100
-    },
     "female": {
-     "gte": 18,
-     "lte": 100
-    },
-    "general": {
-     "gte": 18,
-     "lte": 100
-    },
-    "obc": {
-     "gte": 18,
-     "lte": 100
-    },
-    "sc": {
-     "gte": 18,
-     "lte": 100
-    },
-    "st": {
-     "gte": 18,
-     "lte": 100
-    },
-    "widowed": {
-     "gte": 18,
-     "lte": 100
+     "gte": 18
     }
    }
   }
@@ -1067,6 +832,7 @@
   "application_steps_en": [],
   "application_steps_te": [],
   "source_url": "https://www.myscheme.gov.in/schemes/mgs-tbocwwb",
+  "official_sources": null,
   "verified_on": "2026-11-27",
   "rules": {
    "level": "State",
@@ -1075,33 +841,8 @@
    ],
    "scheme_for": "Individual",
    "age_bounds": {
-    "ews": {
-     "gte": 18,
-     "lte": 60
-    },
-    "female": {
-     "gte": 18,
-     "lte": 60
-    },
     "general": {
-     "gte": 18,
-     "lte": 60
-    },
-    "obc": {
-     "gte": 18,
-     "lte": 60
-    },
-    "sc": {
-     "gte": 18,
-     "lte": 60
-    },
-    "st": {
-     "gte": 18,
-     "lte": 60
-    },
-    "widowed": {
-     "gte": 18,
-     "lte": 60
+     "gte": 18
     }
    }
   }
@@ -1152,6 +893,7 @@
   "application_steps_en": [],
   "application_steps_te": [],
   "source_url": "https://www.myscheme.gov.in/schemes/pm-kisan",
+  "official_sources": null,
   "verified_on": "2026-11-27",
   "rules": {
    "level": "Central",
@@ -1159,56 +901,7 @@
     "All"
    ],
    "scheme_for": "Family",
-   "age_bounds": {
-    "de-notified, nomadic, and semi-nomadic (dnt) communities": {
-     "gte": 18,
-     "lte": 100
-    },
-    "ews": {
-     "gte": 18,
-     "lte": 100
-    },
-    "female": {
-     "gte": 18,
-     "lte": 100
-    },
-    "general": {
-     "gte": 18,
-     "lte": 100
-    },
-    "male": {
-     "gte": 18,
-     "lte": 100
-    },
-    "obc": {
-     "gte": 18,
-     "lte": 100
-    },
-    "particularly vulnerable tribal groups (pvtg)": {
-     "gte": 18,
-     "lte": 100
-    },
-    "person with disability": {
-     "gte": 18,
-     "lte": 100
-    },
-    "sc": {
-     "gte": 18,
-     "lte": 100
-    },
-    "st": {
-     "gte": 18,
-     "lte": 100
-    },
-    "transgender": {
-     "gte": 18,
-     "lte": 100
-    },
-    "widow": {
-     "gte": 18,
-     "lte": 100
-    }
-   }
+   "age_bounds": {}
   }
  },
  {
@@ -1250,6 +943,7 @@
   "application_steps_en": [],
   "application_steps_te": [],
   "source_url": "https://www.myscheme.gov.in/schemes/pmsgmb",
+  "official_sources": null,
   "verified_on": "2026-11-27",
   "rules": {
    "level": "Central",
@@ -1257,36 +951,7 @@
     "All"
    ],
    "scheme_for": "Family",
-   "age_bounds": {
-    "ews": {
-     "gte": 18,
-     "lte": 100
-    },
-    "female": {
-     "gte": 18,
-     "lte": 100
-    },
-    "general": {
-     "gte": 18,
-     "lte": 100
-    },
-    "obc": {
-     "gte": 18,
-     "lte": 100
-    },
-    "sc": {
-     "gte": 18,
-     "lte": 100
-    },
-    "st": {
-     "gte": 18,
-     "lte": 100
-    },
-    "widowed": {
-     "gte": 18,
-     "lte": 100
-    }
-   }
+   "age_bounds": {}
   }
  },
  {
@@ -1334,6 +999,7 @@
   "application_steps_en": [],
   "application_steps_te": [],
   "source_url": "https://www.myscheme.gov.in/schemes/mgnrega",
+  "official_sources": null,
   "verified_on": "2026-11-27",
   "rules": {
    "level": "Central",
@@ -1342,134 +1008,66 @@
    ],
    "scheme_for": "Individual",
    "age_bounds": {
-    "ews": {
-     "gte": 18,
-     "lte": 100
-    },
-    "female": {
-     "gte": 18,
-     "lte": 100
-    },
     "general": {
-     "gte": 18,
-     "lte": 100
-    },
-    "obc": {
-     "gte": 18,
-     "lte": 100
-    },
-    "sc": {
-     "gte": 18,
-     "lte": 100
-    },
-    "st": {
-     "gte": 18,
-     "lte": 100
-    },
-    "widowed": {
-     "gte": 18,
-     "lte": 100
+     "gte": 18
     }
    }
   }
  },
  {
   "id": "pmay-u",
-  "name_en": "Pradhan Mantri Awas Yojana - Urban",
-  "name_te": "ప్రధాన్ మంత్రి ఆవాస్ యోజన-అర్బన్",
-  "short_title": "PMAY - U",
+  "name_en": "Pradhan Mantri Awas Yojana – Urban 2.0",
+  "name_te": "ప్రధాన మంత్రి ఆవాస్ యోజన – అర్బన్ 2.0",
+  "short_title": "PMAY-U 2.0",
   "level": "central",
   "ministry": "Ministry Of Housing & Urban Affairs",
   "category": "Housing & Shelter; Utility & Sanitation",
   "scheme_for": "Family",
-  "benefit_summary_en": "• Slum rehabilitation of eligible Slum Dwellers with participation of private developers using land as a resource.\n• Promotion of Affordable Housing through Credit Linked Subsidy Scheme (CLSS). EWS: Annual Household Income up to Rs.3,00,000; house sizes upto 30 sq.m; LIG: Annual Household Income from Rs.3,00,001 to Rs.6,00,000; house sizes upto 60 sq.m; MIG I: Annual Household Income from Rs. 6,00,001 to Rs. 12,00,000; house sizes upto 160 sq.m; MIG II: Annual Household Income from Rs.12,00,001 and 18,00,000; house sizes upto 200 sq.m1. Affordable Housing in Partnership with Public & Private sectors: Central Assistance per EWS house in projects where 35% of houses are for EWSs1. Subsidy for Beneficiary-Led individual house construction /enhancement: For individuals of EWS category requiring individual house (separate project for such beneficiaries)",
-  "benefit_summary_te": "• భూమిని వనరుగా ఉపయోగించుకునే ప్రైవేట్ డెవలపర్ల భాగస్వామ్యంతో అర్హులైన మురికివాడల పునరావాసం. • క్రెడిట్ లింక్డ్ సబ్సిడీ స్కీమ్ (సిఎల్ఎస్ఎస్) ద్వారా సరసమైన గృహ నిర్మాణాన్ని ప్రోత్సహించడం. ఇడబ్ల్యుఎస్ః వార్షిక కుటుంబ ఆదాయం రూ. 3,00,000 వరకు; ఇంటి పరిమాణాలు 30 చదరపు మీటర్ల వరకు; ఎల్ఐజిః వార్షిక కుటుంబ ఆదాయం రూ. 3,00,001 నుండి రూ. 6,00,000 వరకు; ఇంటి పరిమాణాలు 60 చదరపు మీటర్ల వరకు; మిగ్ I: వార్షిక కుటుంబ ఆదాయం రూ. 6,00,001 నుండి రూ. 12,00,000; ఇంటి పరిమాణాలు 160 చదరపు మీటర్ల వరకు; MIG II: వార్షిక గృహ ఆదాయం రూ. 12,00,001 మరియు 18,00,000 నుండి; ఇంటి పరిమాణాలు 200 చదరపు మీటర్ల వరకు. ప్రభుత్వ, ప్రైవేట్ రంగాల భాగస్వామ్యంతో సరసమైన గృహనిర్మాణంః ఇ. డబ్ల్యు. ఎస్. లకు 35 శాతం గృహాలు ఉన్న ప్రాజెక్టులలో ప్రతి ఇ. డబ్ల్యు. ఎస్. ఇంటికి కేంద్ర సహాయం. లబ్ధిదారుల నేతృత్వంలోని వ్యక్తిగత గృహ నిర్మాణం/మెరుగుదలకు సబ్సిడీః వ్యక్తిగత ఇల్లు అవసరమయ్యే ఈడబ్ల్యూఎస్ వర్గానికి చెందిన వ్యక్తులకు (అటువంటి లబ్ధిదారులకు ప్రత్యేక ప్రాజెక్ట్)",
+  "benefit_summary_en": "PMAY-U 2.0 provides central assistance to eligible urban households to construct, purchase or rent affordable housing through four verticals: Beneficiary Led Construction (BLC), Affordable Housing in Partnership (AHP), Affordable Rental Housing (ARH), and Interest Subsidy Scheme (ISS). Eligibility and assistance depend on the selected vertical and State/UT implementation.",
+  "benefit_summary_te": "PMAY-U 2.0 ద్వారా అర్హులైన పట్టణ కుటుంబాలకు ఇల్లు నిర్మించడానికి, కొనడానికి లేదా అద్దెకు తీసుకోవడానికి కేంద్ర సహాయం అందుతుంది. ఈ పథకం BLC, AHP, ARH, ISS అనే నాలుగు విభాగాల ద్వారా అమలవుతుంది. అర్హత మరియు సహాయం ఎంచుకున్న విభాగం, రాష్ట్రం/కేంద్రపాలిత ప్రాంత అమలుపై ఆధారపడి ఉంటాయి.",
   "brief_en": "A flagship mission implemented by MoHUA, addressing urban housing shortage. The beneficiaries include Economically Weaker Section (EWS) / Low Income Group (LIG) and Middle Income Group (MIG) categories, including slum dwellers, by ensuring a pucca house to all eligible urban households by 2022.",
   "brief_te": "పట్టణ గృహాల కొరతను పరిష్కరించడానికి ఎంఓహెచ్యుఏ అమలు చేసిన ప్రధాన మిషన్. లబ్ధిదారులలో 2022 నాటికి అర్హులైన పట్టణ కుటుంబాలన్నింటికీ పక్కా ఇల్లు ఉండేలా చూడటం ద్వారా మురికివాడ వాసులతో సహా ఆర్థికంగా బలహీనమైన విభాగం (ఈడబ్ల్యూఎస్)/తక్కువ ఆదాయ సమూహం (ఎల్ఐజి) మరియు మధ్య ఆదాయ సమూహం (ఎంఐజి) వర్గాలు ఉన్నాయి.",
   "eligibility_en": [
-   "The family identifies as one of the following -",
-   "a) Economically Weaker Section (EWS): households with annual income up to ₹ 3,00,000.",
-   "b) Low Income Group (LIG): households with annual income between ₹ 3,00,001 and ₹ 6,00,000.",
-   "c) Middle Income Group-1 (MIG-1): households with annual income between ₹ 6,00,001 and ₹ 12,00,000.",
-   "d) Middle Income Group-2 (MIG-2): households with annual income between ₹ 12,00,001 and ₹ 18,00,000.",
-   "The applicant or his/her family members must not be owning a pucca house in any part of the country.",
-   "The family must comprise of husband/wife and unmarried children.",
-   "The town/city in which the family resides must be covered under the scheme.",
-   "The family MUST NOT have previously availed the benefits of any housing-related schemes set up by the Government of India."
+   "The beneficiary family consists of a husband, wife and unmarried sons and/or daughters.",
+   "The family must live in an urban area and must not own a pucca (all-weather) house anywhere in India.",
+   "Annual household income categories: EWS up to ₹3,00,000; LIG from ₹3,00,000 up to ₹6,00,000; MIG from ₹6,00,000 up to ₹9,00,000. States/UTs may redefine the EWS limit with Ministry approval.",
+   "A family is not eligible if it was allotted a house under a Central, State/UT or Local Self Government housing scheme during the previous 20 years.",
+   "Vertical-specific criteria and final eligibility are verified by the State/UT and Urban Local Body."
   ],
   "eligibility_te": [
-   "కుటుంబం ఈ క్రింది వాటిలో ఒకటిగా గుర్తించబడుతుంది-ఎ) ఆర్థికంగా బలహీనమైన విభాగం (ఇడబ్ల్యుఎస్): వార్షిక ఆదాయం ₹ 3,00,000 వరకు ఉన్న కుటుంబాలు. బి) తక్కువ ఆదాయ సమూహం (ఎల్ఐజి): వార్షిక ఆదాయం ₹ 3,00,001 మరియు ₹ 6,00,000 మధ్య ఉన్న కుటుంబాలు. సి) మధ్య ఆదాయ సమూహం-1 (ఎంఐజి-1): వార్షిక ఆదాయం ₹ 6,00,001 మరియు ₹ 12,00,000 మధ్య ఉన్న కుటుంబాలు. డి) మధ్య ఆదాయ సమూహం-2 (ఎంఐజి-2): వార్షిక ఆదాయం ₹ 12,00,001 మరియు ₹ 18,00,000 మధ్య ఉన్న కుటుంబాలు. • దరఖాస్తుదారు లేదా అతని/ఆమె కుటుంబ సభ్యులు దేశంలోని ఏ ప్రాంతంలోనూ పక్కా ఇంటిని కలిగి ఉండకూడదు. 3గా ఉంది. కుటుంబంలో భర్త/భార్య మరియు పెళ్లికాని పిల్లలు ఉండాలి. • కుటుంబం నివసించే పట్టణం/నగరం ఈ పథకం పరిధిలోకి రావాలి. 5గా ఉంది. ఈ కుటుంబం గతంలో భారత ప్రభుత్వం ఏర్పాటు చేసిన గృహ సంబంధిత పథకాల ప్రయోజనాలను పొందకూడదు."
+   "లబ్ధిదారు కుటుంబంలో భర్త, భార్య, పెళ్లికాని కుమారులు మరియు/లేదా కుమార్తెలు ఉంటారు.",
+   "కుటుంబం పట్టణ ప్రాంతంలో నివసించాలి; భారతదేశంలో ఎక్కడా పక్కా (అన్ని వాతావరణాల్లో నివసించగల) ఇల్లు సొంతంగా ఉండకూడదు.",
+   "వార్షిక కుటుంబ ఆదాయ వర్గాలు: EWS ₹3,00,000 వరకు; LIG ₹3,00,000 నుంచి ₹6,00,000 వరకు; MIG ₹6,00,000 నుంచి ₹9,00,000 వరకు. మంత్రిత్వ శాఖ ఆమోదంతో రాష్ట్రాలు/కేంద్రపాలిత ప్రాంతాలు EWS పరిమితిని మార్చవచ్చు.",
+   "గత 20 సంవత్సరాల్లో కేంద్ర, రాష్ట్ర/కేంద్రపాలిత ప్రాంత లేదా స్థానిక స్వపరిపాలన గృహ పథకం కింద ఇల్లు కేటాయించబడితే ఆ కుటుంబం అర్హత పొందదు.",
+   "ఎంచుకున్న విభాగానికి సంబంధించిన అదనపు నిబంధనలు మరియు తుది అర్హతను రాష్ట్రం/కేంద్రపాలిత ప్రాంతం, పట్టణ స్థానిక సంస్థ ధృవీకరిస్తాయి."
   ],
   "exclusions_en": [],
   "exclusions_te": [],
   "documents_en": [
-   "Aadhaar Number (or Aadhaar/ Aadhaar Enrolment ID)",
-   "Self-Certificate / Affidavit as Proof of Income.",
-   "Identity and Residential Proof (PAN card, Voter ID, Driving License)",
-   "Proof of Minority Community (if the applicant belongs to a Minority Community)",
-   "Proof of Nationality",
-   "EWS Certificate / LIG Certificate / MIG Certificate (as applicable)",
-   "Salary Slips",
-   "IT Return Statements",
-   "Property Valuation Certificate",
-   "Bank Details and Account Statement",
-   "Affidavit / Proof that the applicant does not own a ‘pucca’ house",
-   "Affidavit / Proof that the applicant is constructing a home under the scheme"
+   "The official survey asks for Aadhaar/Aadhaar Virtual ID, date of birth, household income/category, current housing status, residence details, family-member details and bank details.",
+   "For Beneficiary Led Construction (BLC), valid ownership documents for the proposed land are required.",
+   "Documents vary by vertical and are confirmed by the State/UT or Urban Local Body."
   ],
   "documents_te": [
-   "ఆధార్కార్డు సంఖ్య (లేదా ఆధార్కార్డు/ఆధార్కార్డు నమోదు)",
-   "ఆదాయ రుజువుగా స్వీయ ధృవీకరణ పత్రం/అఫిడవిట్.",
-   "గుర్తింపు మరియు నివాస రుజువు (పాన్ కార్డు, ఓటరు ఐడి, డ్రైవింగ్ లైసెన్స్)",
-   "మైనారిటీ కమ్యూనిటీ రుజువు (దరఖాస్తుదారు మైనారిటీ కమ్యూనిటీకి చెందినవారైతే)",
-   "జాతీయత రుజువు",
-   "ఈడబ్ల్యూఎస్ సర్టిఫికేట్/ఎల్ఐజీ సర్టిఫికేట్/ఎంఐజీ సర్టిఫికేట్ (వర్తించే విధంగా)",
-   "జీతం స్లిప్స్",
-   "ఐటి రిటర్న్ ప్రకటనలు",
-   "ఆస్తి మూల్యాంకనం సర్టిఫికేట్",
-   "బ్యాంకు వివరాలు మరియు ఖాతా ప్రకటన",
-   "దరఖాస్తుదారుడికి పక్కా ఇల్లు లేదని అఫిడవిట్/రుజువు",
-   "దరఖాస్తుదారు ఈ పథకం కింద ఇంటిని నిర్మిస్తున్నాడని అఫిడవిట్/రుజువు"
+   "అధికారిక సర్వేలో ఆధార్/ఆధార్ వర్చువల్ ఐడి, జన్మతేది, కుటుంబ ఆదాయం/వర్గం, ప్రస్తుత గృహ స్థితి, నివాస చిరునామా, కుటుంబ సభ్యుల వివరాలు మరియు బ్యాంకు వివరాలు అడుగుతారు.",
+   "లబ్ధిదారు ఆధారిత నిర్మాణం (BLC) కోసం ప్రతిపాదిత భూమిపై చెల్లుబాటు అయ్యే యాజమాన్య పత్రాలు అవసరం.",
+   "పత్రాలు ఎంచుకున్న విభాగాన్ని బట్టి మారుతాయి; రాష్ట్రం/కేంద్రపాలిత ప్రాంతం లేదా పట్టణ స్థానిక సంస్థ నిర్ధారిస్తుంది."
   ],
   "application_steps_en": [],
   "application_steps_te": [],
-  "source_url": "https://www.myscheme.gov.in/schemes/pmay-u",
-  "verified_on": "2026-11-27",
+  "source_url": "https://pmay-urban.gov.in/pmay-u-2.0-guidelines",
+  "official_sources": [
+   "https://pmay-urban.gov.in/pmay-u-2.0-guidelines",
+   "https://pmay-urban.gov.in/uploads/guidelines/Operational-Guidelines-of-PMAY-U-2.pdf"
+  ],
+  "verified_on": "2026-11-30",
   "rules": {
    "level": "Central",
    "beneficiary_states": [
     "All"
    ],
    "scheme_for": "Family",
-   "age_bounds": {
-    "ews": {
-     "gte": 0,
-     "lte": 100
-    },
-    "female": {
-     "gte": 0,
-     "lte": 100
-    },
-    "general": {
-     "gte": 0,
-     "lte": 100
-    },
-    "obc": {
-     "gte": 0,
-     "lte": 100
-    },
-    "sc": {
-     "gte": 0,
-     "lte": 100
-    },
-    "st": {
-     "gte": 0,
-     "lte": 100
-    },
-    "widowed": {
-     "gte": 0,
-     "lte": 100
-    }
-   }
+   "age_bounds": {}
   }
  },
  {
@@ -1522,6 +1120,7 @@
   "application_steps_en": [],
   "application_steps_te": [],
   "source_url": "https://www.myscheme.gov.in/schemes/pmuy2",
+  "official_sources": null,
   "verified_on": "2026-11-27",
   "rules": {
    "level": "Central",
@@ -1531,8 +1130,7 @@
    "scheme_for": "Individual",
    "age_bounds": {
     "female": {
-     "gte": 18,
-     "lte": 100
+     "gte": 18
     }
    }
   }
@@ -1570,6 +1168,7 @@
   "application_steps_en": [],
   "application_steps_te": [],
   "source_url": "https://www.myscheme.gov.in/schemes/cmhtp-crwtp-smile",
+  "official_sources": null,
   "verified_on": "2026-11-27",
   "rules": {
    "level": "Central",
@@ -1577,56 +1176,7 @@
     "All"
    ],
    "scheme_for": "Individual",
-   "age_bounds": {
-    "de-notified, nomadic, and semi-nomadic (dnt) communities": {
-     "gte": 1,
-     "lte": 100
-    },
-    "ews": {
-     "gte": 1,
-     "lte": 100
-    },
-    "female": {
-     "gte": 1,
-     "lte": 100
-    },
-    "general": {
-     "gte": 1,
-     "lte": 100
-    },
-    "male": {
-     "gte": 1,
-     "lte": 100
-    },
-    "obc": {
-     "gte": 1,
-     "lte": 100
-    },
-    "particularly vulnerable tribal groups (pvtg)": {
-     "gte": 1,
-     "lte": 100
-    },
-    "person with disability": {
-     "gte": 1,
-     "lte": 100
-    },
-    "sc": {
-     "gte": 1,
-     "lte": 100
-    },
-    "st": {
-     "gte": 1,
-     "lte": 100
-    },
-    "transgender": {
-     "gte": 1,
-     "lte": 100
-    },
-    "widow": {
-     "gte": 1,
-     "lte": 100
-    }
-   }
+   "age_bounds": {}
   }
  }
 ]

@@ -55,13 +55,28 @@ async function main() {
   check('negative widow status is retained', negatives.widowed, false);
   check('unstated family type remains unknown', negatives.family_type, undefined);
 
+  const natural = ctx.__api.localExtract(
+    'I have 32 years of age. Female, OBC, living in Visakhapatnam, I work as a tailor, own 1.5 acres, income Rs 10,000 per month, no disability, widowed, for my family.');
+  for (const [key, expected] of Object.entries({
+    age: 32, gender: 'female', state: 'Andhra Pradesh', caste: 'obc', occupation: 'tailor',
+    land_acres: 1.5, annual_income: 120000, disability: false, widowed: true,
+    family_type: 'Family', family_type_stated: true,
+  })) check(`Natural wording ${key}`, natural[key], expected);
+
+  const ageAtEnd = ctx.__api.localExtract('Widowed woman, age 40, farmer, 3 acres in Kurnool.');
+  check('age phrase after label', ageAtEnd.age, 40);
+  check('Telugu caste detected', ctx.__api.localExtract('నేను బీసీ రైతును').caste, 'obc');
+
   ctx.__api.STATE.useApi = true;
-  ctx.fetch = async () => ({ ok: true, json: async () => ({ profile: { age: 50, state: null, occupation: null, annual_income: null } }) });
+  ctx.fetch = async () => ({ ok: true, json: async () => ({ profile: {
+    age: 49, state: null, occupation: null, annual_income: null, caste_category: 'sc',
+  } }) });
   const merged = await ctx.__api.extractProfile('I am 50, a farmer in Warangal, income 90000');
-  check('API value is preserved', merged.profile.age, 50);
+  check('utterance value overrides conflicting API', merged.profile.age, 50);
   check('local location fills API omission', merged.profile.state, 'Telangana');
   check('local work fills API omission', merged.profile.occupation, 'farmer');
   check('local income fills API omission', merged.profile.annual_income, 90000);
+  check('API caste key maps to browser profile', merged.profile.caste, 'sc');
   if (failures) process.exitCode = 1;
   else console.log('PROFILE EXTRACTION OK');
 }

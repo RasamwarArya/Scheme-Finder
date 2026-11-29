@@ -17,7 +17,7 @@ KEEP = ("id", "name_en", "name_te", "short_title", "level", "ministry", "categor
         "scheme_for", "benefit_summary_en", "benefit_summary_te", "brief_en",
         "brief_te", "eligibility_en", "eligibility_te", "exclusions_en",
         "exclusions_te", "documents_en", "documents_te", "application_steps_en",
-        "application_steps_te", "source_url", "verified_on")
+        "application_steps_te", "source_url", "official_sources", "verified_on")
 
 
 def main() -> None:
