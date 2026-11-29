@@ -330,6 +330,7 @@ def build_record(slug: str, index: dict[str, dict]) -> dict | None:
         "beneficiary_states": f.get("beneficiaryState") or [],
         "scheme_for": f.get("schemeFor"),
         "age_bounds": VERIFIED_AGE_BOUNDS.get(slug, {}),
+        "manual_review": rec.pop("manual_review", None),
         "close_date": f.get("schemeCloseDate"),
         "priority": f.get("priority"),
     }

@@ -287,6 +287,19 @@ def evaluate(profile: Profile, scheme: dict) -> Decision:
     dec.reasons_te = [t for _, _, t in soft_ok if t]
     dec.score = len(dec.reasons)
 
+    # Some schemes have material eligibility conditions that the profile does
+    # not collect (for example, PMAY-U housing ownership and prior allotments).
+    # Keep these in the corpus so both API and static clients avoid false matches.
+    manual_review = scheme.get("rules", {}).get("manual_review")
+    if manual_review:
+        if manual_review.get("en"):
+            dec.reasons.append(manual_review["en"])
+        if manual_review.get("te"):
+            dec.reasons_te.append(manual_review["te"])
+        dec.status = UNKNOWN
+        dec.score = 0
+        return dec
+
     # A scheme we could not evaluate stays UNKNOWN unless every check that could run passed.
     evaluated = [c for c in checks if c[0] is not None or c[1]]
     if evaluated and not any(c[0] == UNKNOWN for c in checks):
