@@ -28,7 +28,7 @@ jobs:
           cmp web/app.js web/static/app.js
           cmp web/data/schemes.json web/static/data/schemes.json
           grep -qF 'href="styles.css?v=6"' web/index.html
-          grep -qF 'src="app.js?v=8"' web/index.html
+          grep -qF 'src="app.js?v=9"' web/index.html
           grep -qF '@import url("../styles.css?v=6");' web/static/styles.css
 
       - name: Check eligibility rules
@@ -36,3 +36,6 @@ jobs:
 
       - name: Check browser and API parity
         run: python tests/test_parity.py
+
+      - name: Check voice transcript field extraction
+        run: node tests/test_profile_extraction.js

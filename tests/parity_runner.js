@@ -48,7 +48,7 @@ const ctx = vm.createContext({
   setTimeout, clearTimeout,
 });
 vm.runInContext(
-  src + '\n;globalThis.__api = { matchAll, evaluate, normState, normCaste, normGender, STATE };',
+  src + '\n;globalThis.__api = { matchAll, evaluate, normState, normCaste, normGender, localExtract, extractProfile, STATE };',
   ctx);
 
 const api = ctx.__api;
