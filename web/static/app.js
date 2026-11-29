@@ -8,7 +8,7 @@
 'use strict';
 
 const API_BASE = window.SF_API_BASE || '';       // set to '' for GitHub Pages
-const DATA_URLS = ['data/schemes.json?v=20261130', 'static/data/schemes.json?v=20261130'];
+const DATA_URLS = ['data/schemes.json?v=20261130b', 'static/data/schemes.json?v=20261130b'];
 
 const STATE = {
   lang: 'en',
@@ -482,6 +482,12 @@ function evaluate(profile, scheme) {
   const reasons = [];
   const reasonsTe = [];
   for (const c of soft) { reasons.push(...c.reasons); reasonsTe.push(...c.reasonsTe); }
+  const manualReview = rules.manual_review;
+  if (manualReview) {
+    if (manualReview.en) reasons.push(manualReview.en);
+    if (manualReview.te) reasonsTe.push(manualReview.te);
+    return { scheme, status: 'unknown', score: 0, reasons, reasonsTe };
+  }
   if (soft.length) {
     return { scheme, status: 'match', score: reasons.length, reasons, reasonsTe };
   }

@@ -1670,6 +1670,10 @@
       ],
       "scheme_for": "Family",
       "age_bounds": {},
+      "manual_review": {
+        "en": "We cannot confirm PMAY-U 2.0 eligibility from this profile alone. The official rules also require urban residence, no pucca house anywhere in India, a qualifying household income, no government housing allotment in the previous 20 years, and vertical-specific checks. Confirm these details with the official survey or Urban Local Body before treating this as a match.",
+        "te": "ఈ ప్రొఫైల్‌తో మాత్రమే PMAY-U 2.0 అర్హతను నిర్ధారించలేము. అధికారిక నిబంధనల ప్రకారం పట్టణ నివాసం, భారతదేశంలో ఎక్కడా పక్కా ఇల్లు లేకపోవడం, అర్హమైన కుటుంబ ఆదాయం, గత 20 సంవత్సరాల్లో ప్రభుత్వ గృహ కేటాయింపు లేకపోవడం, అలాగే ఎంచుకున్న విభాగానికి సంబంధించిన తనిఖీలు అవసరం. అర్హతగా పరిగణించే ముందు అధికారిక సర్వే లేదా పట్టణ స్థానిక సంస్థతో వివరాలు నిర్ధారించండి."
+      },
       "close_date": null,
       "priority": 2
     },

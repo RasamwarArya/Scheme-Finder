@@ -21,6 +21,22 @@ KALYANA_LAKSHMI_SOURCES = [
 
 PMAY_U2_GUIDELINES = "https://pmay-urban.gov.in/uploads/guidelines/Operational-Guidelines-of-PMAY-U-2.pdf"
 PMAY_U2_PAGE = "https://pmay-urban.gov.in/pmay-u-2.0-guidelines"
+PMAY_U2_MANUAL_REVIEW = {
+    "en": (
+        "We cannot confirm PMAY-U 2.0 eligibility from this profile alone. The official "
+        "rules also require urban residence, no pucca house anywhere in India, a qualifying "
+        "household income, no government housing allotment in the previous 20 years, and "
+        "vertical-specific checks. Confirm these details with the official survey or Urban "
+        "Local Body before treating this as a match."
+    ),
+    "te": (
+        "ఈ ప్రొఫైల్‌తో మాత్రమే PMAY-U 2.0 అర్హతను నిర్ధారించలేము. అధికారిక నిబంధనల ప్రకారం "
+        "పట్టణ నివాసం, భారతదేశంలో ఎక్కడా పక్కా ఇల్లు లేకపోవడం, అర్హమైన కుటుంబ ఆదాయం, గత 20 "
+        "సంవత్సరాల్లో ప్రభుత్వ గృహ కేటాయింపు లేకపోవడం, అలాగే ఎంచుకున్న విభాగానికి సంబంధించిన "
+        "తనిఖీలు అవసరం. అర్హతగా పరిగణించే ముందు అధికారిక సర్వే లేదా పట్టణ స్థానిక సంస్థతో "
+        "వివరాలు నిర్ధారించండి."
+    ),
+}
 
 SCHEME_OVERRIDES = {
     "klp": {
@@ -102,5 +118,6 @@ SCHEME_OVERRIDES = {
             "లబ్ధిదారు ఆధారిత నిర్మాణం (BLC) కోసం ప్రతిపాదిత భూమిపై చెల్లుబాటు అయ్యే యాజమాన్య పత్రాలు అవసరం.",
             "పత్రాలు ఎంచుకున్న విభాగాన్ని బట్టి మారుతాయి; రాష్ట్రం/కేంద్రపాలిత ప్రాంతం లేదా పట్టణ స్థానిక సంస్థ నిర్ధారిస్తుంది.",
         ],
+        "manual_review": PMAY_U2_MANUAL_REVIEW,
     },
 }

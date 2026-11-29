@@ -30,6 +30,7 @@ def main() -> None:
             "beneficiary_states": rec.get("rules", {}).get("beneficiary_states") or [],
             "scheme_for": rec.get("rules", {}).get("scheme_for"),
             "age_bounds": rec.get("rules", {}).get("age_bounds") or {},
+            "manual_review": rec.get("rules", {}).get("manual_review"),
         }
         slim.append(item)
 

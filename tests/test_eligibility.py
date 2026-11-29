@@ -139,6 +139,24 @@ def test_current_scheme_data_is_not_stale() -> None:
           pmay_text)
     check("PMAY-U 2.0 includes the 20-year housing-benefit exclusion",
           "20 years" in pmay_text, pmay_text)
+    check("PMAY-U requires an explicit manual review marker",
+          bool(pmay.get("rules", {}).get("manual_review")),
+          str(pmay.get("rules")))
+
+
+def test_pmay_is_not_marked_eligible_without_all_required_facts() -> None:
+    print("\n[PMAY-U incomplete facts]")
+    pmay = scheme("pmay-u")
+    profile = Profile(age=35, gender="female", state="Telangana",
+                      family_type="Family", family_type_stated=True,
+                      annual_income=300000)
+    decision = evaluate(profile, pmay)
+    text = " ".join(decision.reasons).lower()
+    check("PMAY-U remains unknown until housing and vertical facts are verified",
+          decision.status == UNKNOWN, f"got {decision.status}")
+    check("PMAY-U missing-facts reason identifies official checks",
+          all(word in text for word in ("urban residence", "pucca house", "20 years", "vertical-specific")),
+          text)
 
 
 # --------------------------------------------------------------------------
@@ -260,6 +278,7 @@ def run_all() -> int:
     for fn in (test_corpus_integrity, test_state_rule, test_age_rule,
                test_age_bounds_match_explicit_scheme_text,
                test_current_scheme_data_is_not_stale,
+               test_pmay_is_not_marked_eligible_without_all_required_facts,
                test_unknown_is_not_a_no, test_scheme_for_rule,
                test_demographic_restriction, test_gender_from_source_text,
                test_match_ranking,
