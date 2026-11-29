@@ -16,6 +16,7 @@ const STATE = {
   profile: null,
   decisions: [],
   speechRecognition: null,
+  speechText: '',
   listening: false,
   useApi: false,     // true when the live Python API is reachable (same origin)
 };
@@ -158,11 +159,11 @@ function localExtract(text) {
     s.match(/\b(\d{1,3})\s*(?:ఏళ్లు|ఏళ్ల|సంవత్సరాలు|సంవత్సరాల|సంవత్సరం)/);
   if (age && Number(age[1]) >= 0 && Number(age[1]) <= 120) out.age = Number(age[1]);
 
-  if (has(/\b(female|woman|women|girl)\b/) ||
+  if (has(/\b(transgender|trans)\b/) || s.includes('ట్రాన్స్ జెండర్')) out.gender = 'other';
+  else if (has(/\b(female|woman|women|girl)\b/) ||
       ['మహిళ', 'స్త్రీ', 'అమ్మాయి', 'ఆడవారు', 'ఆడపిల్ల'].some((w) => s.includes(w))) out.gender = 'female';
   else if (has(/\b(male|man|men|boy)\b/) ||
       ['పురుషుడు', 'పురుష', 'మగవారు', 'అబ్బాయి'].some((w) => s.includes(w))) out.gender = 'male';
-  else if (has(/\b(transgender|trans)\b/) || s.includes('ట్రాన్స్ జెండర్')) out.gender = 'other';
 
   const states = [
     ['telangana', 'telangana'], ['andhra pradesh', 'andhra pradesh'],
@@ -207,8 +208,9 @@ function localExtract(text) {
     }
   }
 
-  const land = s.match(/(\d+(?:\.\d+)?)\s*(?:acres?|acre|ac\b|ఎకరాలు|ఎకరాల|ఎకరం)/);
-  if (land) out.land_acres = Number(land[1]);
+  const land = s.match(/(\d+(?:\.\d+)?)\s*(?:acres?|acre|ac\b|ఎకరాలు|ఎకరాల|ఎకరం)/) ||
+    s.match(/\b(half|a half|one half)\s+(?:of\s+)?an?\s+acre\b/);
+  if (land) out.land_acres = /^(?:half|a half|one half)$/i.test(land[1]) ? 0.5 : Number(land[1]);
 
   const amount = '(?:₹|rs\\.?\\s*)?(\\d[\\d,]*(?:\\.\\d+)?)\\s*(crores?|cr|lakhs?|lacs?|lakh|lac|thousands?|k)?';
   const inc = s.match(new RegExp('(?:annual|yearly|family|monthly|per month|income|earnings?|salary|ఆదాయం|సంపాదన)[^\\d₹]{0,24}' + amount)) ||
@@ -241,7 +243,7 @@ function localExtract(text) {
   };
   const disability = booleanField(
     /\b(disabled|disability|person with disabilities)\b|వికలాంగ|దివ్యాంగ|వైకల్యం/,
-    /\b(?:not|never|without)\s+(?:disabled|a disability)|\bno disability\b|వికలాంగత లేదు|వైకల్యం లేదు/);
+    /\b(?:not|never)\s+(?:disabled|a disability)\b|\bno disability\b|\bwithout\s+(?:a\s+)?disabilit(?:y|ies)\b|\b(?:do not|don't|does not|doesn't)\s+have\s+(?:any\s+)?(?:a\s+)?disabilit(?:y|ies)\b|వికలాంగత లేదు|వైకల్యం లేదు/);
   if (disability !== null) out.disability = disability;
   const widowed = booleanField(/\b(widow|widowed)\b|వితంతు|వితంతువు/,
     /\b(?:not|never)\s+widowed\b|\bnot a widow\b|వితంతువు కాదు|వితంతువు కాను/);
@@ -547,7 +549,7 @@ function missingDetails(profile) {
   const missing = [];
   GATING_FIELDS.forEach(([key, labelKey]) => {
     let have = p[key];
-    if (key === 'family') have = p.family_type_stated && p.family_type ? p.family_type : null;
+    if (key === 'family_type') have = p.family_type_stated && p.family_type ? p.family_type : null;
     if (have == null || have === '') missing.push({ key, labelKey });
   });
   return missing;
@@ -854,10 +856,17 @@ function initSpeech() {
   rec.lang = STATE.lang === 'te' ? 'te-IN' : 'en-IN';
 
   rec.onresult = (ev) => {
-    const said = Array.from(ev.results).map((r) => r[0].transcript).join(' ');
-    if (said) { $('#utterance').value = said; runAnalysis(); }
+    // Analyze only after recognition ends. Several engines send one utterance in
+    // multiple result events; processing the first event drops the remaining fields.
+    STATE.speechText = Array.from(ev.results)
+      .filter((result) => result.isFinal !== false)
+      .map((result) => result[0].transcript.trim())
+      .filter(Boolean)
+      .join(' ');
+    if (STATE.speechText) $('#utterance').value = STATE.speechText;
   };
   rec.onerror = (ev) => {
+    STATE.speechText = '';
     $('#micHint').textContent = ev.error === 'not-allowed'
       ? 'Microphone access was blocked. Allow it in your browser settings.'
       : 'Speech recognition error: ' + ev.error;
@@ -866,6 +875,12 @@ function initSpeech() {
     STATE.listening = false;
     $('#micBtn').classList.remove('is-listening');
     $('.mic-label').textContent = t('speak');
+    if (STATE.speechText) {
+      const completeTranscript = STATE.speechText;
+      STATE.speechText = '';
+      $('#utterance').value = completeTranscript;
+      runAnalysis();
+    }
   };
   STATE.speechRecognition = rec;
 }
@@ -875,6 +890,7 @@ function toggleMic() {
   if (!rec) return;
   if (STATE.listening) { rec.stop(); return; }
   rec.lang = STATE.lang === 'te' ? 'te-IN' : 'en-IN';
+  STATE.speechText = '';
   try {
     rec.start();
     STATE.listening = true;
