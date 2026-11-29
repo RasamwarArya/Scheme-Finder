@@ -55,6 +55,8 @@ async function main() {
   check('negative disability is retained', negatives.disability, false);
   check('negative widow status is retained', negatives.widowed, false);
   check('unstated family type remains unknown', negatives.family_type, undefined);
+  check('natural Telugu negative widow status is retained',
+    ctx.__api.localExtract('నేను వితంతువును కాదు.').widowed, false);
 
   const natural = ctx.__api.localExtract(
     'I have 32 years of age. Female, OBC, living in Visakhapatnam, I work as a tailor, own 1.5 acres, income Rs 10,000 per month, no disability, widowed, for my family.');

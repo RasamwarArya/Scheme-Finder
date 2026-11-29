@@ -246,7 +246,7 @@ function localExtract(text) {
     /\b(?:not|never)\s+(?:disabled|a disability)\b|\bno disability\b|\bwithout\s+(?:a\s+)?disabilit(?:y|ies)\b|\b(?:do not|don't|does not|doesn't)\s+have\s+(?:any\s+)?(?:a\s+)?disabilit(?:y|ies)\b|వికలాంగత లేదు|వైకల్యం లేదు/);
   if (disability !== null) out.disability = disability;
   const widowed = booleanField(/\b(widow|widowed)\b|వితంతు|వితంతువు/,
-    /\b(?:not|never)\s+widowed\b|\bnot a widow\b|వితంతువు కాదు|వితంతువు కాను/);
+    /\b(?:not|never)\s+widowed\b|\bnot a widow\b|వితంతువు(?:ను|గా)?\s+కాదు|వితంతువు\s+కాను/);
   if (widowed !== null) out.widowed = widowed;
 
   if (/\b(my family|our family|family of \w+|family income|for my family|for our family|household)\b|మా కుటుంబం|నా కుటుంబం|కుటుంబం కోసం|కుటుంబ ఆదాయం/.test(s)) {
