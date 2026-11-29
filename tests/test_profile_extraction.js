@@ -23,7 +23,8 @@ const ctx = vm.createContext({
 });
 let source = fs.readFileSync(path.join(__dirname, '..', 'web', 'app.js'), 'utf8');
 source = source.replace(/document\.addEventListener\('DOMContentLoaded', boot\);?/, '');
-vm.runInContext(source + '\n;globalThis.__api = { localExtract, extractProfile, STATE };', ctx);
+source = source.replace(/runAnalysis\(\);/g, 'globalThis.__analyzeFromVoice();');
+vm.runInContext(source + '\n;globalThis.__api = { localExtract, extractProfile, initSpeech, STATE };', ctx);
 
 let failures = 0;
 function check(name, actual, expected) {
@@ -66,6 +67,37 @@ async function main() {
   const ageAtEnd = ctx.__api.localExtract('Widowed woman, age 40, farmer, 3 acres in Kurnool.');
   check('age phrase after label', ageAtEnd.age, 40);
   check('Telugu caste detected', ctx.__api.localExtract('నేను బీసీ రైతును').caste, 'obc');
+
+  const spoken = ctx.__api.localExtract(
+    'I am 40, male from Telangana, OBC auto driver with half an acre. My family earns 10,000 rupees per month. I do not have a disability and I am not widowed.');
+  for (const [key, expected] of Object.entries({
+    age: 40, gender: 'male', state: 'Telangana', caste: 'obc', occupation: 'auto driver',
+    land_acres: 0.5, annual_income: 120000, disability: false, widowed: false,
+    family_type: 'Family', family_type_stated: true,
+  })) check(`Natural voice ${key}`, spoken[key], expected);
+  check('trans woman is not reduced to female',
+    ctx.__api.localExtract('I am a trans woman, 32 years old.').gender, 'other');
+
+  const elements = new Map();
+  document.querySelector = (selector) => {
+    if (!elements.has(selector)) elements.set(selector, fakeEl());
+    return elements.get(selector);
+  };
+  let recognition;
+  ctx.window.SpeechRecognition = function () { recognition = this; };
+  let analyzedTranscript = '';
+  ctx.__analyzeFromVoice = () => { analyzedTranscript = elements.get('#utterance')?.value || ''; };
+  ctx.__api.initSpeech();
+  recognition.onresult({ results: [
+    Object.assign([{ transcript: 'I am 40, male from Telangana.' }], { isFinal: true }),
+    Object.assign([{ transcript: 'OBC auto driver with half an acre and 10,000 rupees monthly income.' }], { isFinal: true }),
+  ] });
+  check('microphone joins final result segments', elements.get('#utterance').value,
+    'I am 40, male from Telangana. OBC auto driver with half an acre and 10,000 rupees monthly income.');
+  check('microphone waits until recognition ends', analyzedTranscript, '');
+  recognition.onend();
+  check('microphone analyzes complete transcript after end', analyzedTranscript,
+    elements.get('#utterance').value);
 
   ctx.__api.STATE.useApi = true;
   ctx.fetch = async () => ({ ok: true, json: async () => ({ profile: {
