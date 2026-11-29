@@ -8,7 +8,7 @@
 'use strict';
 
 const API_BASE = window.SF_API_BASE || '';       // set to '' for GitHub Pages
-const DATA_URL = 'static/data/schemes.json';
+const DATA_URL = 'data/schemes.json';
 
 const STATE = {
   lang: 'en',
